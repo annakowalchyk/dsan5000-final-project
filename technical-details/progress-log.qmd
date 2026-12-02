@@ -14,7 +14,7 @@ If you are working as a team, at the end, you can duplicate the project and add 
 
 ... etc 
 
-## Member-1:
+## Member-1: Anna Kowalchyk
 
 Provide their name, a link to their "About Me" page.
 
@@ -23,14 +23,10 @@ Also, describe a log of their project roles.
 **Weekly project contribution log:**
 
 
-**T: 10-15-2024** 
 
-* [x] Coordinate with team member to set up weekly meeting time 
+**S: 11-22-2026** 
 
-
-**M: 10-14-2024** 
-
-* [x] Do a first draft of the project landing page 
+* [x] Initialize project repository
 
 
 ## Member-2
