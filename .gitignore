@@ -1,0 +1,4 @@
+.env
+data/raw-data/
+data/processed-data/
+.ipynb_checkpoints/
