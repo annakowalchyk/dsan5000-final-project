@@ -1,19 +1,31 @@
-# Summary
-
-This section should be written for a **technical audience**, focusing on detailed analysis, factual reporting, and clear presentation of data. The following serves as a guide, but feel free to adjust as needed.
-
 ## Challenges
+
+### **API Limitations**
+
+SerpAPI allows users a free 250 credits per month which correlated to 250 requests. Considering this project has four different ranges (Affordable-Luxury) , four different brands per category and five different clothing items, this resulted in 80 pulls alone, plus some for initial setup, to collect the data from the Google Shopping API. However, this API provides minimal information like product link, title, source, price and reviews. Therefore, in order to complete this project, we as a team wanted to collect more information like price history and materials without supplementing it ourselves.
+
+In order to accomplish this, we needed to use the Google Product API which begins where the SerpAPI free 250 credit put a real constraint on our data collection. Because we had collected 40 products for all 80 pulls, this resulted in about 3200 unique products. To complete our dataset with this supplemental information, we would therefore need 3200 credits which was only feasible under a business plan costing upwards of \$100 a month. To combat this, we decided to conduct stratified random sampling. After combining the results from Google Shopping API into a single dataset, duplicates and secondhand marketplace items were removed as they were likely to not provide material decomposition and price history. Then, five producers per brand, per clothing category, were selected and combined into a new dataset. We then used this dataset with the Google Product API and switched API keys when one ran out.
+
+### **Unexpected Results Returned**
+
+When searching for Zara Women's Blazers, initially no results were found despite Zara selling Blazers. To fix this, we adjusted our search and changed "blazers" to "blazer". This resulted in a return of results but warned us how search keywords might not always return what we expect. Had we not caught this, there may have been uneven data availability across brands which could introduce sampling bias.
+
+Furthermore, the Google Product API lists broad material descriptions rather than a material decomposition. This limits precise material comparison in future research.
+
+### **Product ID vs Page Token**
+
+Initial Google Product API collection began with using the product ID. Many requests returned the error "No results for that query" and wasted API credits. To troubleshoot this, we verified that product IDs were stored as strings to ensure they were not being rounded. Then we switched from using the product ID to the immersive product page token which successfully retrieved products that were previously unsuccessful. Additionally, we learned that some errors were a result of secondhand listings that were then removed when recreating the stratified random sampling dataset.
+
+### **Potential Optimization**
+
+Ideally, this data collection would be handled in one smooth pull where the API collects the product information including price history and material decomposition. There are likely APIs with this capability but no free options were available to us at this time.
+
+Additionally, gaining access the the exact fabric composition percentages directly from retailers would help expand our analysis.
 
 - Discuss any technical challenges faced during the project, such as data limitations, computational issues, or obstacles encountered during analysis.
 - Explain unexpected results and their technical implications.
 - Identify areas for future work, including potential optimizations, further analysis, or scaling solutions.
 
-## Benchmarks
+## Conclusion
 
-- Compare your findings to relevant research, industry benchmarks, or intuitive expectations, if applicable.
-
-## Conclusion and Future Steps
-
-- Summarize the key technical points and outcomes of the project.
-- Suggest potential improvements or refinements to this part of the project.
-- Based on the results, provide actionable recommendations for further research or optimization efforts.
+Challenges with this data approach were primarily related to API limitations with the cost of exceeding credits. A future approach of increasing credit amount or finding an alternative API to collect detailed product information all in one search for the 40 products could help improve this research.
