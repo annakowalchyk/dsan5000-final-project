@@ -1,76 +1,74 @@
-# Instructions 
+# Data Collection
 
-`Note`: You should remove these instruction once you have read and understood them. They should not be included in your final submission.
+## Data Source Information
 
-`Remember:` Exactly what do you put on this page will be specific you your project and data. Some things might "make more sense" on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.  
+Data was collected through SerpAPI using both the Google Shopping API to collect clothing items and the Google Product API for additional details. [Google Shopping API](Google%20Shopping%20API%20-%20SerpApi) and [Google Product API](Google%20Product%20API%20-%20SerpApi). Using these APIs allowed us to gather items from Google shopping and investigate features like price history and material.
 
-## Suggested page structure
+## Data Collection Methods
 
-Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
+| Price tier | Selected brands and retailers         |
+|------------|---------------------------------------|
+| Affordable | H&M, Old Navy, Target, Kohl's         |
+| Mid-range  | Gap, Zara, Abercrombie, Mango         |
+| Premium    | Reformation, Theory, Vince, Aritzia   |
+| Luxury     | Prada, Saint Laurent, Gucci, Max Mara |
 
-`Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts. 
+The process of data collection is detailed below using four categories (affordable, mid-range, premium, and luxury) and four brands in each category. This was kept consistent for each of the five clothing items being sweaters, dresses, shirts, jeans and blazers.
 
-- **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
-- **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.
-- **Code:** Include the code you used to implement your workflow.
-- **Summary and Interpretation of Results:** Summarize your findings, interpret the results, and discuss their technical implications.
+The API was [setup](main.ipynb#setup) using a unique API key from SerpAPI. An initial item was pulled to ensure that the API would work before using several credits. The results were [confirmed](main.ipynb#confirm-results) before continuing to next steps. Two functions were made one for [collecting the product](main.ipynb#item-function) and one for [collecting product information](main.ipynb#product-collection). Using the product collecting function, a pull request was made for each of the 16 brands for [sweaters](main.ipynb#sweaters), [jeans](main.ipynb#jeans), [dresses](main.ipynb#dresses), [blazers](main.ipynb#blazers) and [shirts](main.ipynb#shirt). A preset search of \[Brand Name\] Women's \[Item\] was predefined in the product collection function. All files were then [combined into a single DataFrame](main.ipynb#combine-df) and [cleaned](main.ipynb#remove-duplicates) by removing duplicates and any secondhand items. Due to API constraints, we did [stratified random sampling](main.ipynb#strat-sampling) to choose five products per brand, per clothing category to collect additional product information from. This additional information was collected using the Google Product API, the page token and the product collecting function mentioned above. This [product collection](main.ipynb#product-collection) was split into two segments as we did not individually have enough SerpAPI credits.
 
-In the provide repo, these subsections have been included in the `data-collection` file as separate `.qmd` files that can be embedded using the `{{< include >}}` tag. 
+## Data Structure and Format
 
-## What to address 
+### Google Shopping API
 
-The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.
+Format: JSON
 
-On this page, you will focus on **data collection**, which is an essential step for future analysis. You should have already selected a specific data-science question that can be addressed in a data-driven way. 
+Structure: A list of dictionaries where each dictionary represents an individual product listing
 
-It is recommended that you focus on one or two of the following data formats, **text**, **tabular**, **image**, **geospatial**, or **network** data. 
+Observations: Approximately 3,200 initial observations before cleaning
 
-**Tabular** (e.g. CSV files) and **text** formats are highly recommended, as these are covered most thoroughly in the course. Deviating from these formats may require additional work on your end. Please avoid **timeseries** data formats, as these require special methods not covered in the course. You can include as many additional formats as you want. Your project will revolve around the data you gather and will include data collection, analysis, visualization, and storytelling.
+Data Types: Strings, integers, floats and missing values
 
-## Start collecting data:
+| Variable | Data type | Description |
+|------------------------|------------------------|------------------------|
+| `product_id` | String | Unique product identifier |
+| `title` | String | Product title |
+| `source` | String | Retailer selling the product |
+| `price` | String | Listed price with currency symbol |
+| `extracted_price` | Float | Numerical listed price |
+| `rating` | Float | Customer rating |
+| `reviews` | Integer | Number of customer reviews |
+| `position` | Integer | Position in search results |
+| `immersive_product_page_token` | String | Token used to retrieve detailed product information |
+| `thumbnail` | String | Product image URL |
 
-Begin gathering your data and document the methods and sources on the **Data Collection** page of your project. Include screenshots or example tables to illustrate the data collection process without displaying entire datasets. Ensure **transparency** so anyone can replicate your work.
+### Google Product API
 
-## Saving the raw data  
+Format: JSON
 
-- During the collection phase, save the collected data locally to the `data/raw-data` folder, in the root of the project, for later processing. (Do not sync this folder to GitHub.)
-- Remember, the "raw data" should typically be left "pristine", to ensure replicability. 
-- Later when you clean the data, you should save the cleaned data to the `data/processed-data` folder, in the root of the project.
-- You should also save files you download manually from online to this folder
+Structure: Nested dictionaries and lists containing product information
 
-## Requirements:
+Data Types: Strings, floats, integers, lists and dictionaries
 
-- Your data must be relevant to the project’s overall goals and help solve your research questions.
-- You must use **at least one API** to collect your data.
-- Ensure you have at least one **regression target**: a continuous quantity that can be used for regression prediction with other features.
-- Ensure you have at least one **binary classification target**: a two-class (A,B) label that can be predicted using other features.
-- Ensure you have at least one **multiclass-classification target**: a multi-class (A,B,C ...) label that can be predicted using other features.
-- **Do not use a Kaggle topic**—this project is meant to simulate a real-world project. Kaggle datasets are typically too clean and have already been prepped for analysis, which doesn't align with the project's goals.
-  
-Focus on data that tells a compelling story and supports the techniques covered in the class (e.g., clustering, classification, regression).
+Attributes varies across products but some collected are listed below.
 
-# What do include on this page  
+| Variable | Data type | Description |
+|------------------------|------------------------|------------------------|
+| `title` | String | Product name |
+| `brand` | String | Product brand |
+| `description` | String | Detailed product description, when available |
+| `product_attributes` | List of dictionaries | Material, fit, pattern and other characteristics |
+| `stores` | List of dictionaries | Retailer and pricing information |
+| `price_history` | Nested data | Historical pricing information, when available |
+| `search_metadata` | Dictionary | API request metadata |
+| `search_parameters` | Dictionary | Parameters used during collection |
 
-To ensure clarity and transparency throughout your project, your data collection documentation should include the following:
+## Linking to Data
 
-0. **Include all code used for data collection** in the notebook below
+All raw and cleaned data can be found in this shared [Google Drive](https://drive.google.com/drive/folders/1g05TSlOXH9JIN5lOyfyyCPi1D8e_Bldl?usp=sharing).
 
-1. **Data Source Information**  
-   - Specify where the data comes from, whether public datasets, APIs, or original collection.
-   - Provide links to datasets or API documentation and explain their relevance to the project.
+## Code and Reproducibility
 
-2. **Data Collection Methods**  
-   - If you used an API or web scraping, explain the tools (e.g., `BeautifulSoup`, `Selenium`) and the process.
-   - Include links to your code for replicating data collection.
+The following file is documented code used to collect the data for this product
 
-3. **Data Structure and Format**  
-   - Describe the structure of your raw data (e.g., rows, columns, data types) and its format (CSV, JSON, etc.).
-
-4. **Linking to Data**  
-   - Include links to the **raw dataset**, ensuring transparency and allowing replication.
-
-5. **Code and Reproducibility**  
-   - Link to all relevant code, including data collection , with clear documentation to enable replication.
-
-6. **Transparency and Replicability**  
-   - Ensure your entire workflow is transparent and reproducible by linking all data, code, and documentation. This allows others to follow your process from start to finish.
+[Data Collection](main.ipynb)
