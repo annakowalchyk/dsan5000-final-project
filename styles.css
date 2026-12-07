@@ -1,0 +1,38 @@
+/* Website background */
+body {
+    background-color: #FAF8F4;
+    color: #000000;
+}
+
+/* Navigation bar */
+.navbar {
+    background-color: #722F37;
+    color: #ffffff;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    color: #333333;
+}
+
+/* Links */
+a {
+    color: #8b7355;
+}
+
+/* Tables */
+table {
+    font-size: 0.95rem;
+}
+
+/* Currently selected page */
+.navbar .nav-link.active {
+    color: #0ad271 !important;
+}
+
+.quarto-figure img {
+    border: 1px solid #242424;
+    padding: 6px;
+    background-color: white;
+}

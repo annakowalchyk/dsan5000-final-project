@@ -8,9 +8,10 @@ project:
     - "!xtra"
 
 website:
-  title: "DSAN-5000: Project"
+  title: "The Label Tax"
   favicon: "assets/gu-logo.png"
   navbar:
+    foreground: "#FFFFFF"
     left:
       - href: index.qmd
         text: Home
@@ -42,6 +43,7 @@ format:
     bibliography:   ./assets/references.bib
     csl:  ./assets/nature.csl
     toc: true
+    css: styles.css
 
 
 
