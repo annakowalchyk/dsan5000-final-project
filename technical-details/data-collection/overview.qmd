@@ -1,12 +1,10 @@
 # Overview
 
-In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:
+About 3,200 Google Shopping products were collected from 16 different brands in five different clothing item categories being sweaters, dresses, shirts, jeans and blazers. Two SerpAPI's were used with limited credits to create the dataset. Google Shopping API was used to scrape Google for brand items. Google Product API was then used on a select few 400 products to document information regarding price history and material to be used for further analysis.
 
-- **Goals**: Clearly define the purpose of the tasks or analysis being conducted.
-- **Motivation**: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.
-- **Objectives**: Outline the specific outcomes you aim to achieve, whether it's implementing a solution, analyzing data, or building a model.
 
-This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.
-
+- **Goals**: Use API to collect data from Google Shopping. Extract products for 16 different brands for five different clothing categories. Collect additional product information including material type and price history. 
+- **Motivation**: Gather data to be analyzed to answer our research question. 
+- **Objectives**: Building the dataset to learn from and analyze.
 
 
