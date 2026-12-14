@@ -1,0 +1,21 @@
+---
+title: "About Us"
+---
+
+## Meet the Team
+
+### Laura Carbaugh
+
+Add biography here.
+
+![Anna Kowalchyk](anna_headshot.jpg)
+
+### Anna Kowalchyk
+
+Anna Kowalchyk is a graduate student at Georgetown Univeristy in the Data Science and Analytics (DSAN) program while also serving as an active duty United States Air Force officer. She received her bachelors degree in Computer Science and Data Science from the United States Air Force Academy in May of 2026. At the academy, Anna conducted research on drone path planning and worked with Air Combat Command to present fly-zone recommendations to military leaders. After graduating, Anna started her first assignment as a student in the DSAN program and has since done work with natural language processing by training a model to identify if a sentence contains Gen-Z slang based on a collected YouTube comments dataset. She enjoys problem-solving, innovation and prides herself of being attentitive to detail, something she says has only been emphasized by the military. Outside of her work on the computer, Anna enjoys working out and playing with her dog, George, named after she got into Georgetown. She enjoys meeting new people and would love to connect through LinkedIn.
+
+[LinkedIn](https://www.linkedin.com/in/anna-kowalchyk-34403b23a/)
+
+[GitHub](https://github.com/annakowalchyk)
+
+

@@ -73,5 +73,14 @@
   },
   "index_draft.qmd": {
     "index_draft.html": "bee832f2"
+  },
+  "technical-details/eda/main_eda_documented.ipynb": {
+    "main_eda_documented.html": "a7c2fb95"
+  },
+  "technical-details/data-collection/main_initial.ipynb": {
+    "main_initial.html": "3b05e9e5"
+  },
+  "about-us/about.qmd": {
+    "about.html": "cc007d52"
   }
 }
