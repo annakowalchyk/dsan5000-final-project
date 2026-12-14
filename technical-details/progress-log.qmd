@@ -5,35 +5,43 @@ title: "Progress log"
 Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
 
 If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
-
-## To-do
-
-* [ ] Explore possible topics by brainstorming with GPT 
-* [ ] write a technical methods sections for K-means
-* [ ] write a technical methods sections for PCA
-
 ... etc 
 
 ## Member-1: Anna Kowalchyk
 
-Provide their name, a link to their "About Me" page.
-
-Also, describe a log of their project roles.
+[About Me](../about-us/about.qmd)
 
 **Weekly project contribution log:**
 
-
-
-**S: 11-22-2026** 
+**11-22-2026** 
 
 * [x] Initialize project repository
 
+**11-23-2026** 
 
-## Member-2
+* [x] Establish initial project research questions
 
-Provide their name, a link to their "About Me" page.
+**12-01-2026** 
 
-Also, describe a log of their project roles.
+* [x] Met as a team to discuss project ideas and direction
+* [x] Finalized project ideas
+
+**12-04-2026** 
+
+* [x] Began API usage and data collection
+
+**12-04-2026 - 12-14-2026** 
+
+* [x] Finalized dataset
+* [x] Worked on supervised learning and EDA
+* [x] Helped to finalize report
+
+
+
+
+## Member-2: Laura Carbaugh
+
+[About Me](../about-us/about.qmd)
 
 **Weekly project contribution log:**
 

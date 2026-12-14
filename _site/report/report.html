@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>report – The Label Tax</title>
+<title>The Science of Shopping – The Label Tax</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -23,7 +23,26 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -98,8 +117,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../instructions/overview.html"> 
-<span class="menu-text">Instructions</span></a>
+    <a class="nav-link" href="../about-us/about.html"> 
+<span class="menu-text">About Us</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../report/report.html" aria-current="page"> 
@@ -119,7 +138,7 @@ ul.task-list li input[type="checkbox"] {
  <span class="dropdown-text">Data-cleaning</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../technical-details/eda/main.ipynb">
+    <a class="dropdown-item" href="../technical-details/eda/main.html">
  <span class="dropdown-text">Exploratory Data Analysis</span></a>
   </li>  
         <li>
@@ -156,90 +175,180 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#final-report" id="toc-final-report" class="nav-link active" data-scroll-target="#final-report">Final Report</a>
+  <li><a href="#which-dress-would-you-choose" id="toc-which-dress-would-you-choose" class="nav-link active" data-scroll-target="#which-dress-would-you-choose">Which Dress Would You Choose?</a></li>
+  <li><a href="#why-price-and-brand-matter" id="toc-why-price-and-brand-matter" class="nav-link" data-scroll-target="#why-price-and-brand-matter">Why Price and Brand Matter</a></li>
+  <li><a href="#how-we-built-our-clothing-sample" id="toc-how-we-built-our-clothing-sample" class="nav-link" data-scroll-target="#how-we-built-our-clothing-sample">How We Built Our Clothing Sample</a></li>
+  <li><a href="#how-prices-and-materials-differed" id="toc-how-prices-and-materials-differed" class="nav-link" data-scroll-target="#how-prices-and-materials-differed">How Prices and Materials Differed</a>
   <ul class="collapse">
-  <li><a href="#guidelines-for-creating-a-good-narrative" id="toc-guidelines-for-creating-a-good-narrative" class="nav-link" data-scroll-target="#guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</a></li>
-  <li><a href="#report-content" id="toc-report-content" class="nav-link" data-scroll-target="#report-content">Report Content</a>
+  <li><a href="#the-category-mattered-for-price-comparisons" id="toc-the-category-mattered-for-price-comparisons" class="nav-link" data-scroll-target="#the-category-mattered-for-price-comparisons">The Category Mattered for Price Comparisons</a></li>
+  <li><a href="#a-single-listing-could-report-several-materials" id="toc-a-single-listing-could-report-several-materials" class="nav-link" data-scroll-target="#a-single-listing-could-report-several-materials">A Single Listing Could Report Several Materials</a></li>
+  </ul></li>
+  <li><a href="#a-closer-look-at-jeans" id="toc-a-closer-look-at-jeans" class="nav-link" data-scroll-target="#a-closer-look-at-jeans">A Closer Look at Jeans</a></li>
+  <li><a href="#what-helps-predict-price" id="toc-what-helps-predict-price" class="nav-link" data-scroll-target="#what-helps-predict-price">What Helps Predict Price?</a>
   <ul class="collapse">
-  <li><a href="#case-1-academic-oriented-projects" id="toc-case-1-academic-oriented-projects" class="nav-link" data-scroll-target="#case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</a></li>
-  <li><a href="#case-2-business-oriented-projects" id="toc-case-2-business-oriented-projects" class="nav-link" data-scroll-target="#case-2-business-oriented-projects">Case-2: Business-Oriented Projects</a></li>
+  <li><a href="#estimating-the-listed-price" id="toc-estimating-the-listed-price" class="nav-link" data-scroll-target="#estimating-the-listed-price">Estimating the Listed Price</a></li>
+  <li><a href="#identifying-garments-priced-above-the-median" id="toc-identifying-garments-priced-above-the-median" class="nav-link" data-scroll-target="#identifying-garments-priced-above-the-median">Identifying Garments Priced Above the Median</a></li>
+  <li><a href="#identifying-a-listings-search-tier" id="toc-identifying-a-listings-search-tier" class="nav-link" data-scroll-target="#identifying-a-listings-search-tier">Identifying a Listing’s Search Tier</a></li>
   </ul></li>
-  <li><a href="#final-tips" id="toc-final-tips" class="nav-link" data-scroll-target="#final-tips">Final Tips</a></li>
-  </ul></li>
+  <li><a href="#what-shoppers-and-retailers-can-take-away" id="toc-what-shoppers-and-retailers-can-take-away" class="nav-link" data-scroll-target="#what-shoppers-and-retailers-can-take-away">What Shoppers and Retailers Can Take Away</a></li>
+  <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and Future Work</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Science of Shopping</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
 
-<section id="final-report" class="level1">
-<h1>Final Report</h1>
-<p><strong>Audio instructions:</strong></p>
-<p>If you want, you can listen to the instructions:</p>
-<audio controls="">
-<source src="../audio/report-page.mp3" type="audio/mpeg">
-</audio>
-<p><sup> <strong>Source</strong>: Text-to-speech conversion done with Amazon Polly on AWS </sup></p>
-<p><code>Note</code>: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website.</p>
-<p>This report is designed for a <strong>non-technical audience</strong> (e.g., the general public, executives, marketing teams, or clients), focusing on <strong>high-level insights</strong>, <strong>actionable results</strong>, and <strong>visualizations</strong> to convey the impact without requiring technical knowledge. The goal is to highlight how a model affects business strategy or revenue without diving into complex methods.</p>
-<section id="guidelines-for-creating-a-good-narrative" class="level2">
-<h2 class="anchored" data-anchor-id="guidelines-for-creating-a-good-narrative">Guidelines for Creating a Good Narrative</h2>
-<ul>
-<li><strong>Clear Purpose</strong>: Define the core message or objective early on.</li>
-<li><strong>Know Your Audience</strong>: Adjust language, tone, and detail based on the audience’s understanding.</li>
-<li><strong>Strong Opening</strong>: Start with a hook that sets context and stakes.</li>
-<li><strong>Logical Flow</strong>: Structure with a clear beginning, middle, and end.</li>
-<li><strong>Key Insights</strong>: Highlight the most important points; avoid unnecessary details or jargon.</li>
-<li><strong>Data Support</strong>: Use data to enhance the narrative without overwhelming.</li>
-<li><strong>Visuals</strong>: Incorporate charts to simplify ideas and engage the audience.</li>
-<li><strong>Actionable Takeaways</strong>: Conclude with recommendations or next steps.</li>
-<li><strong>Authenticity</strong>: Use storytelling to make the content engaging and relatable.</li>
-<li><strong>Revise</strong>: Edit for clarity and impact, removing unnecessary content.</li>
-</ul>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="which-dress-would-you-choose" class="level2">
+<h2 class="anchored" data-anchor-id="which-dress-would-you-choose">Which Dress Would You Choose?</h2>
+<p><img src="dress.png" class="img-fluid"> Imagine you’re shopping online and find two dresses you like equally. Before looking at the prices, make two picks.</p>
+<fieldset style="margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid #aaa;">
+  <legend><strong>1. Which material would you choose?</strong></legend>
+  <label><input type="radio" name="dress-material" value="cotton"> Cotton</label><br>
+  <label><input type="radio" name="dress-material" value="polyester"> Polyester</label>
+</fieldset>
+
+<fieldset style="margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid #aaa;">
+  <legend><strong>2. Which dress would you look at first?</strong></legend>
+  <label><input type="radio" name="dress-name" value="target"> The dress from Target</label><br>
+  <label><input type="radio" name="dress-name" value="prada"> The dress from Prada</label>
+</fieldset>
+
+<details style="margin: 1rem 0;">
+  <summary style="cursor: pointer;"><strong>Reveal the dresses</strong></summary>
+  <p style="margin-top: 0.75rem;">In this hypothetical example, the <strong>dress from Target is cotton</strong> and the <strong>dress from Prada is polyester</strong>.</p>
+  <p>Did your picks point to the same dress? Now that you know the material and the name, which dress would you choose? Would you pay more for it?</p>
+</details>
 </section>
-<section id="report-content" class="level2">
-<h2 class="anchored" data-anchor-id="report-content">Report Content</h2>
-<p>These are just examples, you can use any structure that is suitable for your project.</p>
-<section id="case-1-academic-oriented-projects" class="level3">
-<h3 class="anchored" data-anchor-id="case-1-academic-oriented-projects">Case-1: Academic-Oriented Projects</h3>
-<ul>
-<li><strong>Introduction</strong>: Provide an accessible overview and explain the motivation and importance of the research. <em>Example</em>: “This study explores how climate change affects local ecosystems, vital for wildlife conservation.”</li>
-<li><strong>Objective</strong>: Clearly define the research goal and relate it to real-world challenges. <em>Example</em>: “We aim to analyze the effects of air pollution on public health in urban areas.”</li>
-<li><strong>Key Findings</strong>: Present insights without technical terms, focusing on the impact. <em>Example</em>: “Air pollution increases the risk of respiratory diseases by 20%.”</li>
-<li><strong>Methodology Overview</strong>: Briefly explain relevant methods. <em>Example</em>: “We analyzed air quality data from 50 cities and surveyed 10,000 residents.”</li>
-<li><strong>Visualizations</strong>: Use simple graphs and infographics to convey findings. <em>Example</em>: A map showing pollution levels and a bar chart of health risks.</li>
-<li><strong>Societal Implications</strong>: Highlight the broader impact. <em>Example</em>: “This study highlights the need for better air quality policies.”</li>
-<li><strong>Call to Action</strong>: Offer recommendations based on findings. <em>Example</em>: “We recommend city planners invest in green spaces.”</li>
-<li><strong>Conclusion</strong>: Recap the main findings and societal impact. <em>Example</em>: “Understanding pollution’s health impacts will help create healthier cities.”</li>
-</ul>
+<section id="why-price-and-brand-matter" class="level2">
+<h2 class="anchored" data-anchor-id="why-price-and-brand-matter">Why Price and Brand Matter</h2>
+<p>When we shop online, we see the price, the brand, and whatever the listing says about the fabric. It is harder to know how the garment will fit or hold up over time. We wanted to see how much the details shoppers can see help explain differences in listed prices, and how much knowing the name adds once we already know the garment category and reported materials.</p>
+<p>We found that adding the brand or retailer from the original search reduced the average price prediction error from about $502 to $211. That suggests the name can tell us quite a bit about the listed price. How much a shopper would pay for the name itself is a separate question that would require purchase or survey data.</p>
+<p>Previous research helped shape how we thought about this. In a study that washed five cotton T-shirts at different prices, the two most expensive shirts generally performed well, but the cheapest shirt held up better than the next-cheapest shirt on several measures. Another study found that shoppers changed their quality ratings after learning the brand. These studies help explain why price, perceived quality, and how well a garment actually holds up are worth considering separately. <a href="https://www.mdpi.com/2071-1050/12/21/8906">Garment durability study</a> · <a href="https://www.degruyterbrill.com/document/doi/10.2478/aut-2020-0016/html">Brand and clothing quality study</a></p>
 </section>
-<section id="case-2-business-oriented-projects" class="level3">
-<h3 class="anchored" data-anchor-id="case-2-business-oriented-projects">Case-2: Business-Oriented Projects</h3>
-<ul>
-<li><strong>Executive Summary</strong>: Summarize key findings and their relevance to business goals. <em>Example</em>: “This report predicts customer churn and offers strategies to reduce churn by 15%.”</li>
-<li><strong>Objective</strong>: Define the problem or question addressed. <em>Example</em>: “This project aims to identify the drivers of customer churn.”</li>
-<li><strong>Key Insights</strong>: Present the most important, actionable insights. <em>Example</em>: “Customers who interact with support twice within 30 days are 25% less likely to churn.”</li>
-<li><strong>Visualizations</strong>: Use clear graphs to convey key insights. <em>Example</em>: A bar chart showing churn likelihood based on engagement.</li>
-<li><strong>Business Implications</strong>: Explain how findings impact business outcomes and offer specific recommendations. <em>Example</em>: “Focus retention efforts on low-engagement customers.”</li>
-<li><strong>Recommendations</strong>: Provide clear, actionable steps with projections. <em>Example</em>: “Implement an automated retention campaign, reducing churn by 10%.”</li>
-<li><strong>Conclusion</strong>: Summarize findings and suggest next steps. <em>Example</em>: “Addressing churn drivers can reduce loss and improve profitability.”</li>
-<li><strong>Appendix</strong> (Optional): Additional charts or explanations for further insights.</li>
-</ul>
+<section id="how-we-built-our-clothing-sample" class="level2">
+<h2 class="anchored" data-anchor-id="how-we-built-our-clothing-sample">How We Built Our Clothing Sample</h2>
+<p>We used SerpApi to collect Google Shopping results for blazers, dresses, jeans, shirts, and sweaters. We selected four brands or retailers in each of four tiers.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Search tier</th>
+<th style="text-align: left;">Brands or retailers searched</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Affordable</td>
+<td style="text-align: left;">H&amp;M, Old Navy, Target, Kohl’s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mid-range</td>
+<td style="text-align: left;">Gap, Zara, Abercrombie, Mango</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Premium</td>
+<td style="text-align: left;">Reformation, Theory, Vince, Aritzia</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Luxury</td>
+<td style="text-align: left;">Prada, Saint Laurent, Gucci, Max Mara</td>
+</tr>
+</tbody>
+</table>
+<p>The search brand is the name we entered in Google Shopping. That name determined the listing’s search tier. The brand in the product details could differ from the search brand, especially for a retailer that carries several brands. For example, a listing found through a Target search belongs to the affordable search tier even if the product details show a different brand. <a href="../technical-details/data-collection/main.html">Data Collection</a></p>
+<p>Of the 3,198 unique listings we collected, 631 had saved product details that we could match to the original listing. Out of those, 563 had at least one reported material label and formed the dataset for the comparisons below. We standardized the labels, kept prices in U.S. dollars, and left missing ratings blank. A listing could report both denim and cotton, so it could appear in more than one material count. We kept the labels separate because they describe different aspects of a garment that a shopper might see in a listing. <a href="../technical-details/data-cleaning/main.html">Data Cleaning</a></p>
+</section>
+<section id="how-prices-and-materials-differed" class="level2">
+<h2 class="anchored" data-anchor-id="how-prices-and-materials-differed">How Prices and Materials Differed</h2>
+<section id="the-category-mattered-for-price-comparisons" class="level3">
+<h3 class="anchored" data-anchor-id="the-category-mattered-for-price-comparisons">The Category Mattered for Price Comparisons</h3>
+<p>Blazers had the highest median listed price in our sample at $150, while shirts had the lowest at about $50. A $100 shirt would cost about twice the median for shirts. A $100 blazer would be $50 below the median for blazers. This example difference is why we compared each listing with others in its own garment category when deciding whether it was relatively expensive.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="price-by-category-boxplot.png" class="img-fluid figure-img" alt="Boxplot comparing listed prices for blazers, dresses, jeans, shirts, and sweaters."></p>
+<figcaption>Listed prices by garment category. The line inside each box marks the median.</figcaption>
+</figure>
+</div>
+<p>Prices also varied across the brands and retailers we searched for. Listings found through Prada, Saint Laurent, and Gucci searches generally had higher prices and a wider spread than those from H&amp;M, Old Navy, and Kohl’s searches. Some of the highest-priced items were far above the prices of most listings. The median gives us a reference point that is less affected by those especially expensive items. <a href="../technical-details/eda/main.html">Exploratory Data Analysis</a></p>
+</section>
+<section id="a-single-listing-could-report-several-materials" class="level3">
+<h3 class="anchored" data-anchor-id="a-single-listing-could-report-several-materials">A Single Listing Could Report Several Materials</h3>
+<p>Polyester was the most frequently reported label, appearing on 228 of the 563 listings. Denim appeared on 121, cotton blend on 118, cotton on 107, and spandex on 105. The labels also varied across search brands. For example, polyester appeared more often than cotton among the H&amp;M and Kohl’s results, while cotton appeared more often than polyester among the Prada results.</p>
+<p><strong>Reported Materials by Search Brand</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="materials-and-labels-by-search-brand.png" class="img-fluid figure-img" alt="Grouped bar chart comparing counts for cotton, cotton blend, denim, polyester, and spandex across search brands."></p>
+<figcaption>Counts for the five most frequently reported material labels in our sample.</figcaption>
+</figure>
+</div>
+<p>These counts reflect both the garments each search returned and the details available for those listings. A label like cotton blend can help a shopper narrow down their options, but it often leaves open how much cotton is actually in the garment. Similarly, a label that appeared frequently in our sample may appear at a different rate across a retailer’s full catalog. <a href="../technical-details/eda/main.html">Exploratory Data Analysis</a></p>
 </section>
 </section>
-<section id="final-tips" class="level2">
-<h2 class="anchored" data-anchor-id="final-tips">Final Tips</h2>
-<ul>
-<li><strong>Simplicity</strong>: Avoid jargon; focus on business-relevant insights.</li>
-<li><strong>Visual Focus</strong>: Prioritize charts and graphs over dense text.</li>
-<li><strong>Emphasize Impact</strong>: Always link data insights to business outcomes.</li>
-</ul>
+<section id="a-closer-look-at-jeans" class="level2">
+<h2 class="anchored" data-anchor-id="a-closer-look-at-jeans">A Closer Look at Jeans</h2>
+<p>We grouped listings using garment category and common material labels. Most of the groups we found reflected the type of clothing, but jeans stood out. Two of our three approaches found two separate groups made up mostly of jeans. We used those groups to see how prices, brands, and reported materials varied within the same garment category. <a href="../technical-details/unsupervised-learning/main.html">Unsupervised Learning</a></p>
+<p>Denim was common in both groups. Cotton was among the most common labels in the higher-priced group, while cotton blend and spandex were among the most common in the lower-priced group. The groups also included different mixes of brands. Max Mara, Prada, and Reformation were among the most common product brands in the higher-priced group. Old Navy, Vince, and Gap were among the most common in the lower-priced group.</p>
+<p>Both groups included listings from all four search tiers. About 38% of the higher-priced group came from luxury searches, compared with 13% of the lower-priced group. Affordable searches accounted for about 46% of the lower-priced group and about 5% of the higher-priced group. The $130 difference between the medians shows how much prices can vary among groups that share a familiar material label. Because both materials and brands varied, the comparison leaves open how much each contributed to the price gap. <a href="../technical-details/unsupervised-learning/main.html">Unsupervised Learning</a></p>
+</section>
+<section id="what-helps-predict-price" class="level2">
+<h2 class="anchored" data-anchor-id="what-helps-predict-price">What Helps Predict Price?</h2>
+<section id="estimating-the-listed-price" class="level3">
+<h3 class="anchored" data-anchor-id="estimating-the-listed-price">Estimating the Listed Price</h3>
+<p>We compared two ways of estimating price on the same set of listings held back for testing. The first used garment category and reported materials. The second also used the brand or retailer entered in the original search.</p>
+<p>Using garment category and reported materials, our estimates were off by about $502 on average. When we added the brand or retailer used in the original search, the average error dropped to about $211 on the same test listings. For a retailer pricing a new dress, that information could help identify comparable listings to review. With an average error of $211, the estimate is best used as a starting point for comparing prices. <a href="../technical-details/supervised-learning/main.html">Supervised Learning</a></p>
+</section>
+<section id="identifying-garments-priced-above-the-median" class="level3">
+<h3 class="anchored" data-anchor-id="identifying-garments-priced-above-the-median">Identifying Garments Priced Above the Median</h3>
+<p>We also asked whether we could identify listings priced above the median for their own category. A $100 shirt and a $100 blazer could fall on opposite sides of their category medians, even though they have the same listed price. We based each category’s median price on the listings in the training set.</p>
+<p>Using category and materials, the model correctly classified 75.3% of the test listings. Adding the search brand raised that to 92.9%. Guessing that every test listing was above its category median would have been correct 51.8% of the time. Cashmere and silk were among the labels most strongly associated with above-median prices when the model used only category and materials.</p>
+</section>
+<section id="identifying-a-listings-search-tier" class="level3">
+<h3 class="anchored" data-anchor-id="identifying-a-listings-search-tier">Identifying a Listing’s Search Tier</h3>
+<p>The four search tiers were harder to distinguish using category and reported materials alone. Using only garment category and reported materials, our best model correctly identified the search tier for 49.4% of the test listings. Guessing the same most common tier for every listing would have been correct 25.9% of the time. The model correctly identified 13 of 22 listings from luxury searches and 6 of 20 from premium searches. For a retailer comparing similar products, category and materials can help narrow the search, while checking the listed brands and prices gives a more complete comparison. <a href="../technical-details/supervised-learning/main.html">Supervised Learning</a></p>
+</section>
+</section>
+<section id="what-shoppers-and-retailers-can-take-away" class="level2">
+<h2 class="anchored" data-anchor-id="what-shoppers-and-retailers-can-take-away">What Shoppers and Retailers Can Take Away</h2>
+<p>For shoppers, comparing garments with a similar fit and features can help put a price difference in context. Two pairs of jeans might both be described as denim, but details about the fabric blend, stretch, and construction can give shoppers a better sense of whether the higher-priced pair is worth it to them.</p>
+<p>For retailers, listings that shoppers are likely to compare side by side provide a reference point for pricing. Comparing listed prices across brands within the same garment category can show where a product falls among similar options. If it is priced near the higher end of that range, a description that explains the fabric, fit, or construction can help shoppers understand what they would be paying for.</p>
+<p>We compared listed prices using the garment details available to shoppers online. To understand whether higher-priced garments are better made or last longer, we would need to compare similar garments across price points and see how they hold up over time.</p>
+</section>
+<section id="limitations-and-future-work" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-future-work">Limitations and Future Work</h2>
+<p>Our findings reflect the searches we ran and the listings that included material information. We compared listed prices using the details available to shoppers online, which gave us limited information about how the garments were made or how long they would last. Gathering these listings also proved to be quite difficult because we had a limited number of searches provided by SerpApi to gather our listings.</p>
+<p>In a follow-up study, we would compare garments with similar cuts and more detailed fabric information across brands. We could then track how those garments hold up over time to see whether higher listed prices tend to come with better construction or longer wear.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Going back to the two dresses, the material and the name each give someone a reason to look at the listing more closely. In our sample, knowing the search brand made a substantial difference in how closely we could estimate prices. The jeans comparison also showed how wide the price range can be when garments share a familiar material label. For shoppers deciding whether to pay more, and for retailers deciding what to compare, a good starting point is to look at similar garments and weigh the materials, brand, and price together.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div id="refs" role="list">
+
+</div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

@@ -36,3 +36,21 @@ table {
     padding: 6px;
     background-color: white;
 }
+
+.references-list p {
+    padding-left: 0.5in;
+    text-indent: -0.5in;
+    margin-bottom: 1em;
+}
+
+.btn-custom {
+    background-color: #722F37;
+    color: white;
+    border: none;
+}
+
+.btn-custom:hover {
+    background-color: #722F37;
+    filter: brightness(0.85);
+    color: white;
+}

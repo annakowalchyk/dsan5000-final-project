@@ -1,83 +1,63 @@
 ---
-title: "Landing page"
+title: "The Label Tax: Are You Paying for the Clothes or the Label?"
 ---
+![](landing_page.png)
 
-**Audio instructions:**
+## The Science of Shopping
 
-If you want, you can listen to the instructions:
+How much would you pay for a sweater you’ve only seen online? You can check the price, see who made it, and read what the listing says about the fabric. It’s harder to know how soft it will feel or how well it will hold its shape after a few washes. When two sweaters look similar online but one costs twice as much, what can the details in the listing tell you about that difference?
 
-<audio controls><source src="audio/landing-page-instructions.mp3" type="audio/mpeg"></audio>
+## Project Overview
 
-<sup> **Source**: Text-to-speech conversion done with Amazon Polly on AWS </sup>
+We wanted to understand how much a garment’s category, reported materials, and brand can tell us about its listed price. We looked at blazers, dresses, jeans, shirts, and sweaters on Google Shopping across searches for affordable, mid-range, premium, and luxury brands. We compared prices and material labels, looked for groups of similar listings across brands and price points, and asked how much brand information could improve price predictions.
 
-`Note`: These audio instructions should not be included in your final submission or repository, once you are done wiht them, please delete the files and remove them from the website. 
+## Why This Matters
 
-## Getting Started
+Shoppers see the price and brand right away, but much of what they want to know about a garment is harder to assess online. A material label might tell you that a sweater contains wool, but shoppers are left to wonder what other materials are used or how the sweater will wear over time. This makes it useful to ask which details tend to go along with higher prices and how much information the brand adds.
 
-To begin the project, first read the instruction document ([click here](instructions/overview.qmd)). This document is also accessible from the navigation bar.
+This project is for shoppers who want to make more informed comparisons when making financial decisions for their wardrobe. Retailers can also see how their products are priced alongside similar ones from different brands. Our analysis focuses on the prices and characteristics shown in online listings.
 
-Once you’ve completed that, you can proceed with the instructions found throughout the website.
+## Literature Review
 
-## What to Include on This Page
+### Materials, construction, and quality
 
-This is the landing page for your project. Content from this page can be reused in sections of your final report.
+One study washed five cotton T-shirts at different price points to see how well they held up. The two most expensive shirts generally performed well, but the cheapest shirt outperformed the next-cheapest shirt on several measures. Survey respondents still tended to expect higher-priced garments to last longer (Wakes et al., 2020). This finding helps explain why we treat listed price and garment quality as separate ideas when comparing clothing online.
 
-### Create an "About You" Page  
+### Brand and what shoppers value
 
-- Develop your "About You" page. You can reuse content from previous assignments.
-- You can include the content here or on a separate page.
-   - It’s recommended to create one "About You" page for all DSAN projects, with links to your various class projects.
+Brand information can change how people evaluate a garment. In one study, consumers assessed clothing before and after receiving identifying information, and knowing the brand changed their quality ratings (Salerno-Kochan & Turek, 2021). A study of sustainable blue jeans also found that consumers who felt more attached to a brand reported a greater willingness to pay more (Magano et al., 2024). Together, these studies give us a reason to compare how well we can predict listed prices using garment details alone and how much those predictions improve when we add brands.
 
-### Create a Landing Page for Your Project  
+Research on luxury goods gives more context for what a brand can represent. One study found that the social, emotional, and economic value consumers associate with luxury goods can shape how they identify with a brand (Xi et al., 2022). Research on rarity found that naturally scarce products were associated with several kinds of perceived value, while exclusivity alone had less consistent effects (Wang et al., 2024). A study of sustainable luxury brands also found that the factors associated with purchase intentions differed between consumers in China and the UK (Wang et al., 2021). These findings give us several ways to think about price differences across brands, although our listings cannot tell us which of those factors shoppers value most.
 
-- Summarize your topic, its significance, related work, and the questions you plan to explore.
-- Draft an introduction with at least **5 research questions**. These may evolve as your project progresses, since data science is an iterative process.
-- Include your data science questions on this page.
+## Research Questions
 
-### Literature review
+1. How do listed prices vary across search brands and garment categories?
+2. How do reported material labels vary across the brands we searched for?
+3. Can we find groups of garments with similar characteristics across brands and price points?
+4. Which reported material labels are associated with listings priced above the median for their garment category?
+5. How accurately can we estimate a garment’s listed price using its category and reported materials?
+6. How much does adding the search brand improve those price estimates?
+7. How accurately can we predict whether a listing is priced above the median for its garment category, with and without the search brand?
+8. How accurately can we identify a listing’s search tier from its garment category and reported materials alone?
 
-Once you decide on a topic, you should `ALWAYS START WITH A LITERATURE REVIEW`, this is particularly important for academic projects.
+## Are You Paying for the Clothes or the Label?
 
-The literature review is the most important part of most projects. 
+Before making your next clothing purchase, explore our findings to see how much garment characteristics and brand identity can tell us about price.
 
-It allows you to; 
+[Explore Our Findings](report/report.qmd){.btn .btn-custom}
 
-* 1. Determine what is already known and what has already been tried, so that you `don't re-invent the wheel`.
-* 2. It makes you more of a subject matter expert, allowing you to `ask the right questions`, `target impactful projects`, and `communicate with other professionals`.
+## References
+::: {.references-list}
 
-> Doing a project that you think will change the world, only to find at the end that a very similar version of your project was already done in the 1980's, isn't a great use of time.
+Magano, J., Brandão, T., Delgado, C., & Vale, V. (2024). Brand love, attitude, and environmental cause knowledge: Sustainable blue jeans consumer behavior. *Sustainability, 16*(5), Article 1840. [https://doi.org/10.3390/su16051840](https://doi.org/10.3390/su16051840)
 
-In this section, please do a literature review and cite at least **3 academic publications** per group member, and include **internal academic citations**.
+Salerno-Kochan, R., & Turek, P. (2021). The influence of brand on consumer quality assessment of clothes: A case study of the Polish market. *Autex Research Journal, 21*(3), 216–224. [https://doi.org/10.2478/aut-2020-0016](https://doi.org/10.2478/aut-2020-0016)
 
-**Optional**: Consider using LLM tools to 10X your literature review, e.g. instead of focusing on 3 papers, aim for 30 or more
+Wakes, S., Dunn, L., Penty, D., Kitson, K., & Jowett, T. (2020). Is price an indicator of garment durability and longevity? *Sustainability, 12*(21), Article 8906. [https://doi.org/10.3390/su12218906](https://doi.org/10.3390/su12218906)
 
-By following these steps, you can 10X the efficiency of your literature review process, gaining more insights while minimizing the time spent on manual reading.
+Wang, P., Kuah, A. T. H., Lu, Q., Wong, C., Thirumaran, K., Adegbite, E., & Kendall, W. (2021). The impact of value perceptions on purchase intention of sustainable luxury brands in China and the UK. *Journal of Brand Management, 28*(3), 325–346. [https://doi.org/10.1057/s41262-020-00228-0](https://doi.org/10.1057/s41262-020-00228-0)
 
-1. **Expand Your Literature Search**  
-   Aim to gather a larger pool of papers. Use academic databases (Google Scholar, arXiv, etc.) to find relevant studies and ensure a broad scope.
+Wang, X., Sung, B., & Phau, I. (2024). How rarity and exclusivity influence types of perceived value for luxury. *Journal of Brand Management, 31*, 576–592. [https://doi.org/10.1057/s41262-024-00359-8](https://doi.org/10.1057/s41262-024-00359-8)
 
-2. **Skim the Abstracts**  
-   Read the abstracts of each paper to quickly understand their focus and identify those most relevant to your topic. Prioritize these papers for deeper analysis.
-
-3. **Use LLM Tools for Summarization**  
-   Upload the selected papers to an LLM tool capable of text summarization. Have it condense the main points of each paper into a concise, manageable summary (e.g., condense hundreds of pages into a 10-page summary). Carefully review this summary to absorb the key insights.
-
-4. **Leverage Interactive LLM Tools**  
-   Use tools like NotebookLM or other AI-based text digesters to ask specific, targeted questions about the papers:
-   - Example questions:
-     - "In the papers uploaded, did any of them explore XYZ?"
-     - "Which paper is most closely related to the following project idea: [explain idea]?"
-   These tools will help you quickly extract relevant information without re-reading entire papers.
-
-
-## Additional Ideas for things to include 
-
-- **Audience**: Who is this for? Data professionals, businesses, researchers, or curious readers.
-- **Headline**: A captivating title introducing the data science theme (e.g., "Unlocking Insights Through Data Stories").
-- **Introduction**: A brief, engaging overview of what the website offers (e.g., data-driven stories, insights, or case studies).
-- **Questions You Are Addressing**: What do you hope to learn?
-- **Motivation**: Explain why this topic matters, highlighting the importance of data in solving real-world problems.
-- **Key Topics**: List the main focus areas (e.g., machine learning, data visualization, predictive modeling).
-- **Use Cases/Examples**: A brief teaser of compelling stories or case studies you’ve worked on.
-- **Call to Action**: Invite visitors to explore the content, follow along, or contact you for more information.
-- **Visual/Infographic**: Add a simple graphic or visual element to make the page more dynamic.
+Xi, X., Yang, J., Jiao, K., Wang, S., & Lu, T. (2022). “We buy what we wanna be”: Understanding the effect of brand identity driven by consumer perceived value in the luxury sector. *Frontiers in Psychology, 13*, Article 1002275. [https://doi.org/10.3389/fpsyg.2022.1002275](https://doi.org/10.3389/fpsyg.2022.1002275)
+:::

@@ -6,7 +6,7 @@ format:
 ---
 
 ## Which Dress Would You Choose?
-
+![](dress.png)
 Imagine you’re shopping online and find two dresses you like equally. Before looking at the prices, make two picks.
 
 ```{=html}
