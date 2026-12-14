@@ -264,7 +264,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level1">
 <h1>Overview</h1>
-<p>About 3,200 Google Shopping products were collected from 16 different brands in five different clothing item categories being sweaters, dresses, shirts, jeans and blazers. Two SerpAPI’s were used with limited credits to create the dataset. Google Shopping API was used to scrape Google for brand items. Google Product API was then used on a select few 400 products to document information regarding price history and material to be used for further analysis.</p>
+<p>About 3,200 Google Shopping products were collected from 16 different brands in five different clothing item categories being sweaters, dresses, shirts, jeans and blazers. Two SerpAPI’s were used with limited credits to create the dataset. Google Shopping API was used to scrape Google for brand items. The Google Product API was initially used on a stratified random sample of 395 products to collect additional information regarding price history and materials. Data collection was later expanded, resulting in 3,198 unique product listings, of which 631 were matched with supplemental product information and 563 contained reported material labels for further analysis.</p>
 <ul>
 <li><strong>Goals</strong>: Use API to collect data from Google Shopping. Extract products for 16 different brands for five different clothing categories. Collect additional product information including material type and price history.</li>
 <li><strong>Motivation</strong>: Gather data to be analyzed to answer our research question.</li>
@@ -459,7 +459,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
-<p>Data was collected using both Google Shopping API and Google Product API through SerpAPI with limited credits. Python and Pandas were used to easily combine the resulting JSON files in addition to removing duplicate and filtering out secondhand items. This prepared the data for stratified random sampling and additional detail collection. Only five producers per brand and clothing category were selected due to API constraints discussed in the challenges section.</p>
+<p>Data was collected using both Google Shopping API and Google Product API through SerpAPI with limited credits. Python and Pandas were used to easily combine the resulting JSON files in addition to removing duplicate and filtering out secondhand items. This prepared the data for stratified random sampling and additional detail collection. Initially, only five products per search brand and clothing category combination were selected due to API constraints discussed in the challenges section. The dataset was later expanded to increase the number of observations available for further analysis.</p>
+<p>As the project progressed, we expanded beyond the initial stratified random sample to increase the number of observations available for analysis. The original sampled products were combined with the remaining Google Shopping listings, preserving the original sampled records when removing duplicate product IDs. This resulted in an expanded dataset of 3,198 unique product listings.</p>
 </section>
 <section id="code" class="level1">
 <h1>Code</h1>
@@ -1179,6 +1180,8 @@ Duplicate product IDs: 42</code></pre>
 </section>
 <section id="expand-from-subset" class="level2">
 <h2 class="anchored" data-anchor-id="expand-from-subset">Expand from subset</h2>
+<p>To increase the number of observations available for analysis, we expanded beyond the original stratified random sample of 395 products. The raw Google Shopping JSON files were read and combined into a single DataFrame with their corresponding clothing categories and search brands.</p>
+<p>The original sampled products were concatenated with the combined listings before removing missing and duplicate product IDs. The sampled products were placed first to preserve their original listing information. The resulting dataset contained 3,198 unique product listings, all of which had a listed price, and was exported for further processing during the Data Cleaning phase.</p>
 <div id="cell-38" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># combine the saved Google Shopping results and keep one row per product ID</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
