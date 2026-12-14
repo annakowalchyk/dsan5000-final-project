@@ -111,6 +111,8 @@ We compared listed prices using the garment details available to shoppers online
 
 Our findings reflect the searches we ran and the listings that included material information. We compared listed prices using the details available to shoppers online, which gave us limited information about how the garments were made or how long they would last. Gathering these listings also proved to be quite difficult because we had a limited number of searches provided by SerpApi to gather our listings.
 
+Another limitation was the lack of material percentages. Therefore, we were essentially treating an item with possibly 20% and 95% cotton as equal. Additionally, we hand selected the brands and only looked at 16 which introduces generalization. However, our brand choice of Target and Kohl's was a potential limitation to our results as they are not brands on their own but rather a seller of many brands. 
+
 In a follow-up study, we would compare garments with similar cuts and more detailed fabric information across brands. We could then track how those garments hold up over time to see whether higher listed prices tend to come with better construction or longer wear.
 
 ## Conclusion
