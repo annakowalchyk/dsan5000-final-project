@@ -2,10 +2,6 @@
 title: "Progress log"
 ---
 
-Use this page to track your progress and keep a log of your contributions to the project, please update this each time you work on your project, it is generally a good habit to adopt.
-
-If you are working as a team, at the end, you can duplicate the project and add it to your individual portfolio websites. If you do, you **MUST** retain attribution to your teammates. Removing attribution would constitute plagiarism.
-... etc 
 
 ## Member-1: Anna Kowalchyk
 
@@ -61,9 +57,26 @@ If you are working as a team, at the end, you can duplicate the project and add 
 
 [About Me](../about-us/about.qmd)
 
+
+
 **Weekly project contribution log:**
 
+**12-01-2026**
 
-**W: 10-16-2024** 
+- [x] Met as a team to refine the project questions.
 
-* [x] Attend first group meeting
+**12-04-2026 to 12-09-2026**
+
+- [x] Collected additional product details through the API.
+- [x] Matched and cleaned the listings for analysis.
+
+**12-10-2026 to 12-13-2026**
+
+- [x] Used PCA and clustering to explore similarities in garment categories and reported materials.
+- [x] Compared prices and materials across the two jeans groups and summarized the findings.
+- [x] Drafted the project report and landing page.
+
+**12-14-2026**
+
+- [x] Added my bio to the "About Us" section
+- [x] Updated the landing page references and added my bio
