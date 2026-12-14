@@ -24,8 +24,8 @@ LLM tools were used in the following way for the tasks below
 * Code commenting and explanatory documentation 
 * Code debugging
 * Psuedocode help when needed
-* Describe what this code is doing in prose
-* re-formating text with LLM tools.
+* Describe what the code is doing in prose
+* Re-formating text with LLM tools
 
 ## Images
 * Image generation
