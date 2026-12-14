@@ -4,9 +4,14 @@ title: "About Us"
 
 ## Meet the Team
 
-### Laura Carbaugh
+![Laura Carbaugh](Laura-Headshot.JPG)
 
-Add biography here.
+### Laura Carbaugh
+Laura Carbaugh is a graduate student in Georgetown University’s M.S. in Data Science and Analytics program. She earned her B.A. in Applied Statistics from the University of Virginia, where she minored in Data Science. For her undergraduate capstone, Laura and her teammates examined how religious affiliation, demographic characteristics, and socioeconomic conditions were associated with violent crime rates across large U.S. cities. Laura also worked with City of Promise, a Charlottesville nonprofit, to examine chronic absenteeism in Charlottesville City Public Schools and compare with patterns in similar school districts. At Georgetown, she is building on those experiences through coursework in statistics and machine learning, with a particular interest in applying those methods to practical questions and communicating the results to a broad audience. Outside of class, she enjoys traveling, spending time with her family, and walking her dog, Dash.
+
+[LinkedIn](https://www.linkedin.com/in/laura-carbaugh)
+
+[GitHub](https://github.com/lauracarbaugh)
 
 ![Anna Kowalchyk](anna_headshot.jpg)
 
