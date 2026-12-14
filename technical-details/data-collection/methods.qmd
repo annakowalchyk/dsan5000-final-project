@@ -1,3 +1,2 @@
 # Methods
-
 Data was collected using both Google Shopping API and Google Product API through SerpAPI with limited credits. Python and Pandas were used to easily combine the resulting JSON files in addition to removing duplicate and filtering out secondhand items. This prepared the data for stratified random sampling and additional detail collection. Only five producers per brand and clothing category were selected due to API constraints discussed in the challenges section. 
