@@ -194,18 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
-  <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a>
-  <ul class="collapse">
-  <li><a href="#part-1-dimensionality-reduction" id="toc-part-1-dimensionality-reduction" class="nav-link" data-scroll-target="#part-1-dimensionality-reduction">Part 1: Dimensionality Reduction</a></li>
-  <li><a href="#part-2-clustering-methods" id="toc-part-2-clustering-methods" class="nav-link" data-scroll-target="#part-2-clustering-methods">Part 2: Clustering Methods</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
-  <ul class="collapse">
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link" data-scroll-target="#preparing-the-data">Preparing the data</a></li>
   <li><a href="#pca-and-t-sne" id="toc-pca-and-t-sne" class="nav-link" data-scroll-target="#pca-and-t-sne">PCA and t-SNE</a></li>
   <li><a href="#what-the-plots-show" id="toc-what-the-plots-show" class="nav-link" data-scroll-target="#what-the-plots-show">What the plots show</a></li>
@@ -215,7 +204,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#comparing-groups" id="toc-comparing-groups" class="nav-link" data-scroll-target="#comparing-groups">Comparing Groups</a></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -241,82 +229,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<!-- After digesting the instructions, you can delete this cell, these are assignment instructions and do not need to be included in your final submission.  -->
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instructions once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>This page is designed to give you hands-on experience with key unsupervised learning techniques, including clustering methods and dimensionality reduction, applied to real-world datasets. Please apply algorithms such as K-Means, DBSCAN, Hierarchical clustering, PCA, and t-SNE to your data. Through this process, you’ll deepen your understanding of how unsupervised learning can reveal hidden patterns and structure in data.</p>
-<section id="part-1-dimensionality-reduction" class="level3">
-<h3 class="anchored" data-anchor-id="part-1-dimensionality-reduction">Part 1: Dimensionality Reduction</h3>
-<p>The objective of this section is to explore and demonstrate the effectiveness of PCA and t-SNE in reducing the dimensionality of complex data while preserving essential information and improving visualization.</p>
-<ol type="1">
-<li><strong>PCA (Principal Component Analysis):</strong>
-<ul>
-<li>Apply PCA to your dataset.</li>
-<li>Determine the optimal number of principal components.</li>
-<li>Visualize the reduced-dimensional data.</li>
-<li>Analyze and interpret the results.</li>
-</ul></li>
-<li><strong>t-SNE (t-distributed Stochastic Neighbor Embedding):</strong>
-<ul>
-<li>Implement t-SNE on the same dataset.</li>
-<li>Experiment with different perplexity values.</li>
-<li>Visualize the t-SNE output to reveal patterns and clusters.</li>
-<li>Compare the results of t-SNE with those from PCA.</li>
-</ul></li>
-<li><strong>Evaluation and Comparison:</strong>
-<ul>
-<li>Evaluate the effectiveness of PCA and t-SNE in preserving data structure.</li>
-<li>Compare the visualization capabilities of both techniques.</li>
-<li>Discuss the trade-offs and scenarios where one technique may perform better than the other.</li>
-</ul></li>
-</ol>
-</section>
-<section id="part-2-clustering-methods" class="level3">
-<h3 class="anchored" data-anchor-id="part-2-clustering-methods">Part 2: Clustering Methods</h3>
-<p>Apply clustering techniques (K-Means, DBSCAN, and Hierarchical clustering) to a selected dataset. The goal is to understand how each method works, compare their performance, and interpret the results.</p>
-<ol type="1">
-<li><strong>Clustering Methods:</strong>
-<ul>
-<li>Apply <strong>K-Means</strong>, <strong>DBSCAN</strong>, and <strong>Hierarchical clustering</strong> to your dataset.</li>
-<li>Write a technical summary for each method (2–4 paragraphs per method) explaining how it works, its purpose, and any model selection methods used (e.g., Elbow, Silhouette).</li>
-</ul></li>
-<li><strong>Results Section:</strong>
-<ul>
-<li>Discuss and visualize the results of each clustering analysis.</li>
-<li>Compare the performance of different clustering methods, noting any insights gained from the analysis.</li>
-<li>Visualize cluster patterns and how they relate (if at all) to existing labels in the dataset.</li>
-<li>Use professional, labeled, and clear visualizations that support your discussion.</li>
-</ul></li>
-<li><strong>Conclusion:</strong>
-<ul>
-<li>Summarize the key findings and their real-world implications in a non-technical way. Focus on the most important results and how they could apply to practical situations.</li>
-</ul></li>
-</ol>
-</section>
-</section>
-</section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>Provide the source code used for this section of the project here.</p>
-<p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
-<p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
-<p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
 <section id="introduction" class="level3">
 <h3 class="anchored" data-anchor-id="introduction">Introduction</h3>
 <p>When two pairs of jeans look similar online, their prices can still span a wide range. We wanted to see whether clothing listings group together based on garment category and reported materials, and whether those groups tend to differ in price. We also wanted to see whether the groups were made up mostly of listings from one search tier or whether they included a mix from affordable to luxury.</p>
@@ -325,7 +237,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="preparing-the-data">Preparing the data</h3>
 <p>We used 563 listings across five garment categories (blazers, dresses, jeans, shirts, and sweaters). We created a 0/1 column for each category and each of the 12 most common material labels. A listing can report several materials, so it can have a 1 in more than one material column. We kept cotton, cotton blend, and denim as separate categories because the product listings used these labels to describe different aspects of the garment, including its fiber content and fabric type. A 0 means that a label was absent from the listing information we collected.</p>
 <p>We clustered all 563 listings using 17 indicators that represented the five garment categories and the 12 most common material labels. After clustering, we summarized each group by its median listed price and the percentage of its listings that came from each of the four search tiers.</p>
-<div id="cell-5" class="cell" data-execution_count="1">
+<div id="cell-3" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the cleaned listings and build the columns used for clustering</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -344,7 +256,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"product_id"</span>: <span class="st">"string"</span>},</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-6" class="cell">
+<div id="cell-4" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create one 0/1 column for each clothing category</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>categories <span class="op">=</span> pd.get_dummies(</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    products[[<span class="st">"category"</span>]],</span>
@@ -514,7 +426,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="pca-and-t-sne">PCA and t-SNE</h3>
 <p>We used PCA to see how much of the variation in our 17 features we could summarize with fewer components. We looked at how many components were needed to reach 80% of the variation and plotted the first two so we could see the listings in two dimensions.</p>
 <p>We also ran t-SNE on the same features at perplexity values of 10 and 30. A perplexity of 10 gives more weight to smaller neighborhoods, while a perplexity of 30 considers relationships across a larger neighborhood. To compare the plots, we used a measure called trustworthiness, which checks whether listings that appear close together in the plot were also close in the original data.</p>
-<div id="cell-8" class="cell" data-execution_count="3">
+<div id="cell-6" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check how much variation is explained by PCA</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>pca <span class="op">=</span> PCA()</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>X_pca <span class="op">=</span> pca.fit_transform(X)</span>
@@ -544,7 +456,7 @@ Percent explained by the first two components: 36.4</code></pre>
 </div>
 </div>
 </div>
-<div id="cell-9" class="cell" data-execution_count="4">
+<div id="cell-7" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare PCA with t-SNE at two perplexity values</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>views <span class="op">=</span> {<span class="st">"PCA"</span>: X_pca[:, :<span class="dv">2</span>]}</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -581,7 +493,7 @@ Percent explained by the first two components: 36.4</code></pre>
 <h3 class="anchored" data-anchor-id="k-means">K-means</h3>
 <p>We used K-means to group listings based on the 17 features that represented garment categories and reported material labels. We tested models with 2 to 10 clusters and compared their silhouette scores, which measure how closely each listing fits within its own cluster compared with the nearest other cluster. The six-cluster model had the highest score, so we used it to summarize and compare the groups.</p>
 <p>We wanted to see whether listings with similar garment categories and reported materials would also have similar prices. We left listed price, brand, and search tier out of the clustering so those details would not influence which listings ended up together. After forming the groups, we compared their median prices and search-tier mix. This let us look at whether listings with similar garment descriptions still covered a wide range of prices and tiers.</p>
-<div id="cell-12" class="cell" data-execution_count="5">
+<div id="cell-10" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare silhouette scores for different numbers of K-means clusters</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>cluster_counts <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">11</span>))</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> []</span>
@@ -622,7 +534,7 @@ Percent explained by the first two components: 36.4</code></pre>
 <p>DBSCAN forms clusters by connecting nearby listings in parts of the data where enough similar listings are close together. We applied DBSCAN to the same 17 garment category and material columns. Listings that were left outside the clusters were labeled as noise (−1).</p>
 <p>We set the minimum neighborhood size to five, including the listing itself. To choose a radius, we measured the distance from each listing to the fifth point in its neighborhood, counting the listing itself as the first point. We used the 75th, 85th, and 95th percentiles of those distances as three candidate radii. Each radius set the maximum distance for two listings to count as neighbors, and we used the 85th-percentile setting for the comparison plot.</p>
 <p>Some listings had identical category and material indicators, which led to repeated values on the distance curve. The 75th, 85th, and 95th percentiles each gave a DBSCAN radius of 1.0 after rounding to three decimal places.</p>
-<div id="cell-14" class="cell" data-execution_count="9">
+<div id="cell-12" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare DBSCAN settings using distances to the fifth point</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>neighbors <span class="op">=</span> NearestNeighbors(n_neighbors<span class="op">=</span><span class="dv">5</span>).fit(X)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>distances, _ <span class="op">=</span> neighbors.kneighbors(X)</span>
@@ -718,7 +630,7 @@ Percent explained by the first two components: 36.4</code></pre>
 <h3 class="anchored" data-anchor-id="hierarchical-clustering">Hierarchical clustering</h3>
 <p>We used hierarchical clustering with Ward linkage. At each step, Ward linkage merges the two groups that lead to the smallest increase in variation within the clusters.</p>
 <p>We cut the hierarchy at six clusters to match the number selected by K-means. We then used the adjusted Rand index to compare the two sets of assignments. It measures how consistently the methods placed pairs of listings together or apart, accounting for agreement expected by chance. The cluster labels can differ across methods because the comparison is based on which listings are grouped together.</p>
-<div id="cell-16" class="cell" data-execution_count="8">
+<div id="cell-14" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit hierarchical clustering and compare the three sets of assignments</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>products[<span class="st">"hierarchical"</span>] <span class="op">=</span> AgglomerativeClustering(</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    n_clusters<span class="op">=</span>best_k, linkage<span class="op">=</span><span class="st">"ward"</span></span>
@@ -851,7 +763,7 @@ K-means and hierarchical agreement: 0.983</code></pre>
 <section id="comparing-groups" class="level3">
 <h3 class="anchored" data-anchor-id="comparing-groups">Comparing Groups</h3>
 <p>For each cluster, we summarized the most common garment category, the most frequently reported material labels, and the median listed price. We also used a stacked bar chart to compare the mix of search tiers across the K-means clusters. Each bar represents one cluster and shows the percentage of its listings that came from affordable, mid-range, premium, and luxury searches. The search tier was based on the brand used in the original search.</p>
-<div id="cell-18" class="cell" data-execution_count="8">
+<div id="cell-16" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Describe the listings assigned to each group</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> method, title <span class="kw">in</span> <span class="bu">zip</span>(methods, titles):</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    groups <span class="op">=</span> products.groupby(method)</span>
@@ -1293,7 +1205,7 @@ K-means and hierarchical agreement: 0.983</code></pre>
 </div>
 </div>
 </div>
-<div id="cell-19" class="cell">
+<div id="cell-17" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the mix of search tiers across the K-means clusters</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tier_percentages <span class="op">=</span> pd.crosstab(</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    products[<span class="st">"kmeans"</span>], products[<span class="st">"search_tier"</span>], normalize<span class="op">=</span><span class="st">"index"</span></span>
@@ -1318,7 +1230,7 @@ K-means and hierarchical agreement: 0.983</code></pre>
 </div>
 </div>
 </div>
-<div id="cell-20" class="cell" data-execution_count="10">
+<div id="cell-18" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Summarize the product brands in each K-means cluster</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>brand_rows <span class="op">=</span> []</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1419,7 +1331,6 @@ K-means and hierarchical agreement: 0.983</code></pre>
 <p>Across the five garment categories, the clusters mostly followed garment type, but jeans showed the clearest differences within a single category. Both K-means and hierarchical clustering found two groups made up mostly of jeans. In the K-means results, one group had a median listed price of $178 and included more listings from luxury searches, while the other had a median listed price of $48 and included more listings from affordable searches. Denim was among the most common labels in both groups. Cotton was among the most common labels in the higher-priced group, while cotton blend and spandex were among the most common in the lower-priced group. For someone shopping for jeans, these findings show how much prices can vary within one category and why it can help to look at the reported materials and brand alongside the price.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
