@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data Collection – DSAN-5000: Project</title>
+<title>Data Collection – The Label Tax</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -78,7 +78,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7173a0363e64e7784b49601f0a9b9d4e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3ec1d2f0197316c98082f31a7284ca29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -111,6 +111,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
+<link rel="stylesheet" href="../../styles.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -121,7 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">DSAN-5000: Project</span>
+    <span class="navbar-title">The Label Tax</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -193,23 +194,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#data-collection-overview" id="toc-data-collection-overview" class="nav-link" data-scroll-target="#data-collection-overview">Data Collection Overview</a>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection">Data Collection</a>
   <ul class="collapse">
   <li><a href="#data-source-information" id="toc-data-source-information" class="nav-link" data-scroll-target="#data-source-information">Data Source Information</a></li>
   <li><a href="#data-collection-methods" id="toc-data-collection-methods" class="nav-link" data-scroll-target="#data-collection-methods">Data Collection Methods</a></li>
-  <li><a href="#data-structure-and-format" id="toc-data-structure-and-format" class="nav-link" data-scroll-target="#data-structure-and-format">Data Structure and Format</a></li>
+  <li><a href="#data-structure-and-format" id="toc-data-structure-and-format" class="nav-link" data-scroll-target="#data-structure-and-format">Data Structure and Format</a>
+  <ul class="collapse">
+  <li><a href="#google-shopping-api" id="toc-google-shopping-api" class="nav-link" data-scroll-target="#google-shopping-api">Google Shopping API</a></li>
+  <li><a href="#google-product-api" id="toc-google-product-api" class="nav-link" data-scroll-target="#google-product-api">Google Product API</a></li>
+  </ul></li>
   <li><a href="#linking-to-data" id="toc-linking-to-data" class="nav-link" data-scroll-target="#linking-to-data">Linking to Data</a></li>
   <li><a href="#code-and-reproducibility" id="toc-code-and-reproducibility" class="nav-link" data-scroll-target="#code-and-reproducibility">Code and Reproducibility</a></li>
-  </ul></li>
   </ul></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
   <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
   <ul class="collapse">
   <li><a href="#initial-api-setup" id="toc-initial-api-setup" class="nav-link" data-scroll-target="#initial-api-setup">Initial API Setup</a></li>
   <li><a href="#test-api" id="toc-test-api" class="nav-link" data-scroll-target="#test-api">Test API</a></li>
-  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection">Data Collection</a>
+  <li><a href="#data-collection-1" id="toc-data-collection-1" class="nav-link" data-scroll-target="#data-collection-1">Data Collection</a>
   <ul class="collapse">
   <li><a href="#sweater-collection" id="toc-sweater-collection" class="nav-link" data-scroll-target="#sweater-collection">Sweater Collection</a></li>
   <li><a href="#jean-collection" id="toc-jean-collection" class="nav-link" data-scroll-target="#jean-collection">Jean Collection</a></li>
@@ -224,6 +227,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#stratified-sampling" id="toc-stratified-sampling" class="nav-link" data-scroll-target="#stratified-sampling">Stratified Sampling</a></li>
   <li><a href="#additional-information-collection" id="toc-additional-information-collection" class="nav-link" data-scroll-target="#additional-information-collection">Additional Information Collection</a></li>
   </ul></li>
+  <li><a href="#expand-from-subset" id="toc-expand-from-subset" class="nav-link" data-scroll-target="#expand-from-subset">Expand from subset</a></li>
   <li><a href="#challenges" id="toc-challenges" class="nav-link" data-scroll-target="#challenges">Challenges</a>
   <ul class="collapse">
   <li><a href="#api-limitations" id="toc-api-limitations" class="nav-link" data-scroll-target="#api-limitations"><strong>API Limitations</strong></a></li>
@@ -260,22 +264,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="overview" class="level1">
 <h1>Overview</h1>
-<p>In this section, provide a high-level overview for technical staff, summarizing the key tasks and processes carried out here. Include the following elements:</p>
-<ul>
-<li><strong>Goals</strong>: Clearly define the purpose of the tasks or analysis being conducted.</li>
-<li><strong>Motivation</strong>: Explain the reasoning behind the work, such as solving a specific problem, improving a system, or optimizing performance.</li>
-<li><strong>Objectives</strong>: Outline the specific outcomes you aim to achieve, whether it’s implementing a solution, analyzing data, or building a model.</li>
-</ul>
-<p>This overview should give technical staff a clear understanding of the context and importance of the work, while guiding them on what to focus on in the details that follow.</p>
-<section id="data-collection-overview" class="level2">
-<h2 class="anchored" data-anchor-id="data-collection-overview">Data Collection Overview</h2>
 <p>About 3,200 Google Shopping products were collected from 16 different brands in five different clothing item categories being sweaters, dresses, shirts, jeans and blazers. Two SerpAPI’s were used with limited credits to create the dataset. Google Shopping API was used to scrape Google for brand items. Google Product API was then used on a select few 400 products to document information regarding price history and material to be used for further analysis.</p>
-<section id="data-source-information" class="level3">
-<h3 class="anchored" data-anchor-id="data-source-information">Data Source Information</h3>
+<ul>
+<li><strong>Goals</strong>: Use API to collect data from Google Shopping. Extract products for 16 different brands for five different clothing categories. Collect additional product information including material type and price history.</li>
+<li><strong>Motivation</strong>: Gather data to be analyzed to answer our research question.</li>
+<li><strong>Objectives</strong>: Building the dataset to learn from and analyze.</li>
+</ul>
+</section>
+<section id="data-collection" class="level1">
+<h1>Data Collection</h1>
+<section id="data-source-information" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-information">Data Source Information</h2>
 <p>Data was collected through SerpAPI using both the Google Shopping API to collect clothing items and the Google Product API for additional details. <a href="Google Shopping API - SerpApi">Google Shopping API</a> and <a href="Google Product API - SerpApi">Google Product API</a>. Using these APIs allowed us to gather items from Google shopping and investigate features like price history and material.</p>
 </section>
-<section id="data-collection-methods" class="level3">
-<h3 class="anchored" data-anchor-id="data-collection-methods">Data Collection Methods</h3>
+<section id="data-collection-methods" class="level2">
+<h2 class="anchored" data-anchor-id="data-collection-methods">Data Collection Methods</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -305,10 +308,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The process of data collection is detailed below using four categories (affordable, mid-range, premium, and luxury) and four brands in each category. This was kept consistent for each of the five clothing items being sweaters, dresses, shirts, jeans and blazers.</p>
 <p>The API was <a href="../../technical-details/data-collection/main.html#setup">setup</a> using a unique API key from SerpAPI. An initial item was pulled to ensure that the API would work before using several credits. The results were <a href="../../technical-details/data-collection/main.html#confirm-results">confirmed</a> before continuing to next steps. Two functions were made one for <a href="../../technical-details/data-collection/main.html#item-function">collecting the product</a> and one for <a href="../../technical-details/data-collection/main.html#product-collection">collecting product information</a>. Using the product collecting function, a pull request was made for each of the 16 brands for <a href="../../technical-details/data-collection/main.html#sweaters">sweaters</a>, <a href="../../technical-details/data-collection/main.html#jeans">jeans</a>, <a href="../../technical-details/data-collection/main.html#dresses">dresses</a>, <a href="../../technical-details/data-collection/main.html#blazers">blazers</a> and <a href="../../technical-details/data-collection/main.html#shirt">shirts</a>. A preset search of [Brand Name] Women’s [Item] was predefined in the product collection function. All files were then <a href="../../technical-details/data-collection/main.html#combine-df">combined into a single DataFrame</a> and <a href="../../technical-details/data-collection/main.html#remove-duplicates">cleaned</a> by removing duplicates and any secondhand items. Due to API constraints, we did <a href="../../technical-details/data-collection/main.html#strat-sampling">stratified random sampling</a> to choose five products per brand, per clothing category to collect additional product information from. This additional information was collected using the Google Product API, the page token and the product collecting function mentioned above. This <a href="../../technical-details/data-collection/main.html#product-collection">product collection</a> was split into two segments as we did not individually have enough SerpAPI credits.</p>
 </section>
-<section id="data-structure-and-format" class="level3">
-<h3 class="anchored" data-anchor-id="data-structure-and-format">Data Structure and Format</h3>
-<section id="google-shopping-api" class="level4">
-<h4 class="anchored" data-anchor-id="google-shopping-api">Google Shopping API</h4>
+<section id="data-structure-and-format" class="level2">
+<h2 class="anchored" data-anchor-id="data-structure-and-format">Data Structure and Format</h2>
+<section id="google-shopping-api" class="level3">
+<h3 class="anchored" data-anchor-id="google-shopping-api">Google Shopping API</h3>
 <p>Format: JSON</p>
 <p>Structure: A list of dictionaries where each dictionary represents an individual product listing</p>
 <p>Observations: Approximately 3,200 initial observations before cleaning</p>
@@ -380,8 +383,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="google-product-api" class="level4">
-<h4 class="anchored" data-anchor-id="google-product-api">Google Product API</h4>
+<section id="google-product-api" class="level3">
+<h3 class="anchored" data-anchor-id="google-product-api">Google Product API</h3>
 <p>Format: JSON</p>
 <p>Structure: Nested dictionaries and lists containing product information</p>
 <p>Data Types: Strings, floats, integers, lists and dictionaries</p>
@@ -444,21 +447,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 </section>
 </section>
-<section id="linking-to-data" class="level3">
-<h3 class="anchored" data-anchor-id="linking-to-data">Linking to Data</h3>
+<section id="linking-to-data" class="level2">
+<h2 class="anchored" data-anchor-id="linking-to-data">Linking to Data</h2>
 <p>All raw and cleaned data can be found in this shared <a href="https://drive.google.com/drive/folders/1g05TSlOXH9JIN5lOyfyyCPi1D8e_Bldl?usp=sharing">Google Drive</a>.</p>
 </section>
-<section id="code-and-reproducibility" class="level3">
-<h3 class="anchored" data-anchor-id="code-and-reproducibility">Code and Reproducibility</h3>
+<section id="code-and-reproducibility" class="level2">
+<h2 class="anchored" data-anchor-id="code-and-reproducibility">Code and Reproducibility</h2>
 <p>The following file is documented code used to collect the data for this product</p>
 <p><a href="../../technical-details/data-collection/main.html">Data Collection</a></p>
 </section>
 </section>
-</section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
-<p>In this section, provide an overview summary of the methods used on this page. This should include a brief description of the key techniques, algorithms, tools, or processes employed in your work. Make sure to outline the approach taken for data collection, processing, analysis, or any specific technical steps relevant to the project.</p>
-<p>If you are developing a package, include a reference to the relevant documentation and provide a link here for easy access. Ensure that the package details are properly documented in its dedicated section, but mentioned and connected here for a complete understanding of the methods used in this project.</p>
+<p>Data was collected using both Google Shopping API and Google Product API through SerpAPI with limited credits. Python and Pandas were used to easily combine the resulting JSON files in addition to removing duplicate and filtering out secondhand items. This prepared the data for stratified random sampling and additional detail collection. Only five producers per brand and clothing category were selected due to API constraints discussed in the challenges section.</p>
 </section>
 <section id="code" class="level1">
 <h1>Code</h1>
@@ -534,8 +535,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    json.dump(shopping_results, f, indent<span class="op">=</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="data-collection" class="level2">
-<h2 class="anchored" data-anchor-id="data-collection">Data Collection</h2>
+<section id="data-collection-1" class="level2">
+<h2 class="anchored" data-anchor-id="data-collection-1">Data Collection</h2>
 <p>A reusable collection function accepts a brand or retailer and clothing search term, constructs a standardized query, and saves the returned listings as a JSON file. Location (Washington, DC), country (US), and language (English) are held constant.</p>
 <p>Four brands or retailers were selected per predefined price tier, with five garment categories, yielding 80 planned brand-category searches.</p>
 <table class="caption-top table">
@@ -987,26 +988,250 @@ Duplicate product IDs: 42</code></pre>
 <p>The current loops attempt indices 0–105 and 106 onward.</p>
 <div id="product-collection" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Attempt the first assigned subset (positions 0–104).</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">105</span>):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">106</span>):</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    product_information(</span>
 <span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        sampled_df.iloc[i][<span class="st">"product_id"</span>],</span>
 <span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        sampled_df.iloc[i][<span class="st">"immersive_product_page_token"</span>]</span>
 <span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="cell-35" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize the client using the currently configured environment key.</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> serpapi.Client(</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    api_key<span class="op">=</span>os.environ[<span class="st">"SERPAPI_API_KEY"</span>]</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Attempt the second assigned subset (positions 106 onward).</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">106</span>, <span class="bu">len</span>(sampled_df)):</span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    product_information(</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        sampled_df.iloc[i][<span class="st">"product_id"</span>],</span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        sampled_df.iloc[i][<span class="st">"immersive_product_page_token"</span>]</span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="cell-35" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># added downloaded csv</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>sampled_df <span class="op">=</span> pd.read_csv(</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"../../data/processed-data/sampled_products.csv"</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"product_id"</span>: <span class="bu">str</span>}</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>sampled_df.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">position</th>
+<th data-quarto-table-cell-role="th">title</th>
+<th data-quarto-table-cell-role="th">product_id</th>
+<th data-quarto-table-cell-role="th">product_link</th>
+<th data-quarto-table-cell-role="th">immersive_product_page_token</th>
+<th data-quarto-table-cell-role="th">serpapi_immersive_product_api</th>
+<th data-quarto-table-cell-role="th">serpapi_product_api</th>
+<th data-quarto-table-cell-role="th">source</th>
+<th data-quarto-table-cell-role="th">source_icon</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">reviews</th>
+<th data-quarto-table-cell-role="th">old_price</th>
+<th data-quarto-table-cell-role="th">extracted_old_price</th>
+<th data-quarto-table-cell-role="th">tag</th>
+<th data-quarto-table-cell-role="th">extensions</th>
+<th data-quarto-table-cell-role="th">second_hand_condition</th>
+<th data-quarto-table-cell-role="th">category</th>
+<th data-quarto-table-cell-role="th">search_brand</th>
+<th data-quarto-table-cell-role="th">delivery</th>
+<th data-quarto-table-cell-role="th">alternative_price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2</td>
+<td>Women's Abercrombie &amp; Fitch Classic Suiting Bl...</td>
+<td>9765958971393190632</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>CRNM3XicdVTLrqvIFY2SH8gnnElGV-eqiuJh7pEHmDc2hY...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$99.99</td>
+<td>...</td>
+<td>440.0</td>
+<td>$140</td>
+<td>140.0</td>
+<td>28% OFF</td>
+<td>['28% OFF']</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>9</td>
+<td>Abercrombie &amp; Fitch Oversized Blazer Women Woo...</td>
+<td>14654189122295422767</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>jQ4TZHicbVVLruu4EQ2SDWQJd5LRgx8oUt934YGsnyVbkv...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$150.00</td>
+<td>...</td>
+<td>9.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
+<td>Women's Abercrombie &amp; Fitch Collarless Suiting...</td>
+<td>9426480764301343843</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>GMl5mnicdVTLrqvIFY2SH8gnnElGV-eqiqe5Rx7wBtuAeV...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$140.00</td>
+<td>...</td>
+<td>9.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>24</td>
+<td>Women's Abercrombie &amp; Fitch Relaxed Double-Bre...</td>
+<td>15307784663394392808</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>MuiB1nicbVRJruPIFTTsC_gIf-NVQYXM5CTWhxacB5FJcU...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://encrypted-tbn2.gstatic.com/favicon-tbn...</td>
+<td>$119.99</td>
+<td>...</td>
+<td>1.0</td>
+<td>$140</td>
+<td>140.0</td>
+<td>14% OFF</td>
+<td>['14% OFF']</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>3</td>
+<td>Women's Abercrombie &amp; Fitch Nipped Waist Suiti...</td>
+<td>6003753927610183064</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>9KkQAnicdVRJruPIETXsC_gIf-NVQYVMJsf60IIzKXEQp6...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$97.50</td>
+<td>...</td>
+<td>126.0</td>
+<td>$130</td>
+<td>130.0</td>
+<td>25% OFF</td>
+<td>['25% OFF']</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery on $99+</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 25 columns</p>
+</div>
+</div>
+</div>
+<div id="cell-36" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize the client using the currently configured environment key.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>client <span class="op">=</span> serpapi.Client(</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    api_key<span class="op">=</span>os.environ[<span class="st">"SERPAPI_API_KEY"</span>]</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Continue collecting remaining product information.</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">106</span>, <span class="bu">len</span>(sampled_df)):</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    product_information(</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>        sampled_df.iloc[i][<span class="st">"product_id"</span>],</span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>        sampled_df.iloc[i][<span class="st">"immersive_product_page_token"</span>]</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
+</section>
+<section id="expand-from-subset" class="level2">
+<h2 class="anchored" data-anchor-id="expand-from-subset">Expand from subset</h2>
+<div id="cell-38" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># combine the saved Google Shopping results and keep one row per product ID</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"../../data"</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>raw_dir <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"raw-data"</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>processed_dir <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"processed-data"</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>categories <span class="op">=</span> [<span class="st">"blazers"</span>, <span class="st">"dress"</span>, <span class="st">"jeans"</span>, <span class="st">"shirt"</span>, <span class="st">"sweaters"</span>]</span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>tables <span class="op">=</span> []</span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> category <span class="kw">in</span> categories:</span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    files <span class="op">=</span> <span class="bu">sorted</span>((raw_dir <span class="op">/</span> category).glob(<span class="st">"*.json"</span>))</span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> files:</span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f"No search JSON files found for </span><span class="sc">{</span>category<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="bu">file</span> <span class="kw">in</span> files:</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">file</span>.name <span class="op">==</span> <span class="st">"gap_sweaters(1).json"</span>:</span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span>  <span class="co"># duplicate copy of the Gap sweater search</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>        results <span class="op">=</span> json.loads(<span class="bu">file</span>.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a>        listings <span class="op">=</span> pd.DataFrame(results)</span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a>        listings[<span class="st">"category"</span>] <span class="op">=</span> category</span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>        listings[<span class="st">"search_brand"</span>] <span class="op">=</span> <span class="bu">file</span>.stem.rsplit(<span class="st">"_"</span>, <span class="dv">1</span>)[<span class="dv">0</span>]</span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>        listings[<span class="st">"search_brand"</span>] <span class="op">=</span> listings[<span class="st">"search_brand"</span>].replace({</span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Kohl_s"</span>: <span class="st">"Kohl's"</span></span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a>        tables.append(listings)</span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>all_listings <span class="op">=</span> pd.concat(tables, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a>all_listings[<span class="st">"product_id"</span>] <span class="op">=</span> all_listings[<span class="st">"product_id"</span>].astype(<span class="st">"string"</span>)</span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a><span class="co"># keep the original sampled rows first so their listing values are preserved</span></span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>sampled <span class="op">=</span> pd.read_csv(</span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>    processed_dir <span class="op">/</span> <span class="st">"sampled_products.csv"</span>,</span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"product_id"</span>: <span class="st">"string"</span>},</span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a>expanded <span class="op">=</span> pd.concat([sampled, all_listings], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a>expanded <span class="op">=</span> expanded.dropna(subset<span class="op">=</span>[<span class="st">"product_id"</span>])</span>
+<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a>expanded <span class="op">=</span> expanded.drop_duplicates(subset<span class="op">=</span><span class="st">"product_id"</span>)</span>
+<span id="cb21-45"><a href="#cb21-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-46"><a href="#cb21-46" aria-hidden="true" tabindex="-1"></a>expanded.to_csv(processed_dir <span class="op">/</span> <span class="st">"products_expanded.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Original sampled listings: 395
+Expanded unique product IDs: 3198
+Expanded listings with a price: 3198</code></pre>
+</div>
+</div>
 </section>
 <section id="challenges" class="level2">
 <h2 class="anchored" data-anchor-id="challenges">Challenges</h2>

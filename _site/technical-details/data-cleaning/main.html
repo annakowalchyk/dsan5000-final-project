@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data Cleaning – DSAN-5000: Project</title>
+<title>Data Cleaning – The Label Tax</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -23,10 +23,45 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -43,7 +78,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7173a0363e64e7784b49601f0a9b9d4e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3ec1d2f0197316c98082f31a7284ca29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -71,8 +106,12 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
+<link rel="stylesheet" href="../../styles.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -83,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">DSAN-5000: Project</span>
+    <span class="navbar-title">The Label Tax</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -161,7 +200,13 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#general-comments" id="toc-general-comments" class="nav-link" data-scroll-target="#general-comments">General comments:</a></li>
   <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
   </ul></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
+  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
+  <ul class="collapse">
+  <li><a href="#data-overview" id="toc-data-overview" class="nav-link" data-scroll-target="#data-overview">Data Overview</a></li>
+  <li><a href="#matching-listings-to-product-details" id="toc-matching-listings-to-product-details" class="nav-link" data-scroll-target="#matching-listings-to-product-details">Matching listings to product details</a></li>
+  <li><a href="#cleaning-prices-and-labels" id="toc-cleaning-prices-and-labels" class="nav-link" data-scroll-target="#cleaning-prices-and-labels">Cleaning prices and labels</a></li>
+  <li><a href="#checking-the-cleaned-data" id="toc-checking-the-cleaned-data" class="nav-link" data-scroll-target="#checking-the-cleaned-data">Checking the cleaned data</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -266,8 +311,574 @@ ul.task-list li input[type="checkbox"] {
 <p>If you’re using a package for code organization, you can import it at this point. However, make sure that the <strong>actual workflow steps</strong>—including data processing, analysis, and other key tasks—are conducted and clearly demonstrated on this page. The goal is to show the technical flow of your project, highlighting how the code is executed to achieve your results.</p>
 <p>If relevant, link to additional documentation or external references that explain any complex components. This section should give readers a clear view of how the project is implemented from a technical perspective.</p>
 <p>Remember, this page is a technical narrative, NOT just a notebook with a collection of code cells, include in-line Prose, to describe what is going on.</p>
+<section id="data-overview" class="level2">
+<h2 class="anchored" data-anchor-id="data-overview">Data Overview</h2>
+<p>We started with 3,198 unique Google Shopping listings across five garment categories. Each row represents one listing. We read product IDs as text so we could match them to the saved product detail files.</p>
+<div id="cell-4" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the sampled listings and read product IDs as text</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"../../data"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>products <span class="op">=</span> pd.read_csv(</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    data_dir <span class="op">/</span> <span class="st">"processed-data"</span> <span class="op">/</span> <span class="st">"sampled_products.csv"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"product_id"</span>: <span class="st">"string"</span>},</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>expanded_listings <span class="op">=</span> pd.read_csv(</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    data_dir <span class="op">/</span> <span class="st">"processed-data"</span> <span class="op">/</span> <span class="st">"products_expanded.csv"</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"product_id"</span>: <span class="st">"string"</span>},</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>expanded_listings.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
 
 
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">position</th>
+<th data-quarto-table-cell-role="th">title</th>
+<th data-quarto-table-cell-role="th">product_id</th>
+<th data-quarto-table-cell-role="th">product_link</th>
+<th data-quarto-table-cell-role="th">immersive_product_page_token</th>
+<th data-quarto-table-cell-role="th">serpapi_immersive_product_api</th>
+<th data-quarto-table-cell-role="th">serpapi_product_api</th>
+<th data-quarto-table-cell-role="th">source</th>
+<th data-quarto-table-cell-role="th">source_icon</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">reviews</th>
+<th data-quarto-table-cell-role="th">old_price</th>
+<th data-quarto-table-cell-role="th">extracted_old_price</th>
+<th data-quarto-table-cell-role="th">tag</th>
+<th data-quarto-table-cell-role="th">extensions</th>
+<th data-quarto-table-cell-role="th">second_hand_condition</th>
+<th data-quarto-table-cell-role="th">category</th>
+<th data-quarto-table-cell-role="th">search_brand</th>
+<th data-quarto-table-cell-role="th">delivery</th>
+<th data-quarto-table-cell-role="th">alternative_price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2</td>
+<td>Women's Abercrombie &amp; Fitch Classic Suiting Bl...</td>
+<td>9765958971393190632</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>CRNM3XicdVTLrqvIFY2SH8gnnElGV-eqiuJh7pEHmDc2hY...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$99.99</td>
+<td>...</td>
+<td>440.0</td>
+<td>$140</td>
+<td>140.0</td>
+<td>28% OFF</td>
+<td>['28% OFF']</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>9</td>
+<td>Abercrombie &amp; Fitch Oversized Blazer Women Woo...</td>
+<td>14654189122295422767</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>jQ4TZHicbVVLruu4EQ2SDWQJd5LRgx8oUt934YGsnyVbkv...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$150.00</td>
+<td>...</td>
+<td>9.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1</td>
+<td>Women's Abercrombie &amp; Fitch Collarless Suiting...</td>
+<td>9426480764301343843</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>GMl5mnicdVTLrqvIFY2SH8gnnElGV-eqiqe5Rx7wBtuAeV...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$140.00</td>
+<td>...</td>
+<td>9.0</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>24</td>
+<td>Women's Abercrombie &amp; Fitch Relaxed Double-Bre...</td>
+<td>15307784663394392808</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>MuiB1nicbVRJruPIFTTsC_gIf-NVQYXM5CTWhxacB5FJcU...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://encrypted-tbn2.gstatic.com/favicon-tbn...</td>
+<td>$119.99</td>
+<td>...</td>
+<td>1.0</td>
+<td>$140</td>
+<td>140.0</td>
+<td>14% OFF</td>
+<td>['14% OFF']</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>3</td>
+<td>Women's Abercrombie &amp; Fitch Nipped Waist Suiti...</td>
+<td>6003753927610183064</td>
+<td>https://www.google.com/search?ibp=oshop&amp;q=Aber...</td>
+<td>9KkQAnicdVRJruPIETXsC_gIf-NVQYVMJsf60IIzKXEQp6...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>https://serpapi.com/search.json?engine=google_...</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>https://serpapi.com/images/i/iVBORw0KGgoAAAANS...</td>
+<td>$97.50</td>
+<td>...</td>
+<td>126.0</td>
+<td>$130</td>
+<td>130.0</td>
+<td>25% OFF</td>
+<td>['25% OFF']</td>
+<td>NaN</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Free delivery on $99+</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+<p>5 rows × 25 columns</p>
+</div>
+</div>
+</div>
+</section>
+<section id="matching-listings-to-product-details" class="level2">
+<h2 class="anchored" data-anchor-id="matching-listings-to-product-details">Matching listings to product details</h2>
+<p>We joined the saved product details to the listings using product ID. The left join kept all 3,198 listings and matched 631 to saved detail files. Of those, 563 had at least one reported material label and were included in the material dataset.</p>
+<div id="cell-6" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the product details and collect the reported material labels</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>detail_folder <span class="op">=</span> data_dir <span class="op">/</span> <span class="st">"raw-data"</span> <span class="op">/</span> <span class="st">"google-product"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>detail_files <span class="op">=</span> <span class="bu">sorted</span>(detail_folder.glob(<span class="st">"*.json"</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>material_names <span class="op">=</span> {<span class="st">"material"</span>, <span class="st">"fabric"</span>, <span class="st">"composition"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"material composition"</span>, <span class="st">"fabric composition"</span>}</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>detail_rows <span class="op">=</span> []</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="bu">file</span> <span class="kw">in</span> detail_files:</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    response <span class="op">=</span> json.loads(<span class="bu">file</span>.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    detail <span class="op">=</span> response.get(<span class="st">"product_results"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> detail:</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    materials <span class="op">=</span> []</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> attribute <span class="kw">in</span> detail.get(<span class="st">"product_attributes"</span>) <span class="kw">or</span> []:</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        name <span class="op">=</span> attribute[<span class="st">"name"</span>].strip().lower()</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="kw">not</span> <span class="kw">in</span> material_names:</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        value <span class="op">=</span> attribute.get(<span class="st">"value"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(value, <span class="bu">str</span>):</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        label <span class="op">=</span> value.strip()</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> label <span class="kw">and</span> label <span class="kw">not</span> <span class="kw">in</span> materials:</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>            materials.append(label)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    detail_rows.append({</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        <span class="st">"product_id"</span>: <span class="bu">file</span>.stem,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        <span class="st">"detail_title"</span>: detail.get(<span class="st">"title"</span>),</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        <span class="st">"detail_brand"</span>: detail.get(<span class="st">"brand"</span>),</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        <span class="st">"reported_materials"</span>: <span class="st">" | "</span>.join(materials) <span class="cf">if</span> materials <span class="cf">else</span> <span class="va">None</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>product_details <span class="op">=</span> pd.DataFrame(detail_rows)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>product_details[<span class="st">"product_id"</span>] <span class="op">=</span> product_details[<span class="st">"product_id"</span>].astype(<span class="st">"string"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="cell-7" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Join on product ID and keep all listings from the expanded table</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>expanded_joined <span class="op">=</span> expanded_listings.merge(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    product_details,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    on<span class="op">=</span><span class="st">"product_id"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    how<span class="op">=</span><span class="st">"left"</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    validate<span class="op">=</span><span class="st">"one_to_one"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Check listings whose product ID appears in the detail table</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>expanded_joined[<span class="st">"has_product_details"</span>] <span class="op">=</span> expanded_joined[<span class="st">"product_id"</span>].isin(</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    product_details[<span class="st">"product_id"</span>]</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Total listings:"</span>, <span class="bu">len</span>(expanded_joined))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"With product details:"</span>, expanded_joined[<span class="st">"has_product_details"</span>].<span class="bu">sum</span>())</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"With material labels:"</span>, expanded_joined[<span class="st">"reported_materials"</span>].notna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Total listings: 3198
+With product details: 631
+With material labels: 563</code></pre>
+</div>
+</div>
+</section>
+<section id="cleaning-prices-and-labels" class="level2">
+<h2 class="anchored" data-anchor-id="cleaning-prices-and-labels">Cleaning prices and labels</h2>
+<p>We trimmed extra spaces, standardized the category and material labels, and converted prices, ratings, and review counts to numbers. We kept prices in dollars and used the search brand to assign each listing to a tier.</p>
+<div id="cell-9" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select and rename the columns we need and standardize their data types</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>columns <span class="op">=</span> [</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"product_id"</span>, <span class="st">"title"</span>, <span class="st">"detail_title"</span>, <span class="st">"category"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"search_brand"</span>, <span class="st">"detail_brand"</span>, <span class="st">"source"</span>, <span class="st">"product_link"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extracted_price"</span>, <span class="st">"extracted_old_price"</span>, <span class="st">"rating"</span>, <span class="st">"reviews"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"reported_materials"</span>, <span class="st">"second_hand_condition"</span>, <span class="st">"has_product_details"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Keep listings with a reported material label</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>material_text <span class="op">=</span> expanded_joined[<span class="st">"reported_materials"</span>].astype(<span class="st">"string"</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>material_joined <span class="op">=</span> expanded_joined[material_text.fillna(<span class="st">""</span>) <span class="op">!=</span> <span class="st">""</span>].copy()</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>cleaned <span class="op">=</span> material_joined[columns].copy()</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>cleaned <span class="op">=</span> cleaned.rename(columns<span class="op">=</span>{</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"source"</span>: <span class="st">"retailer"</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extracted_price"</span>: <span class="st">"listed_price"</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extracted_old_price"</span>: <span class="st">"original_price"</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"reviews"</span>: <span class="st">"review_count"</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>text_columns <span class="op">=</span> [</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"title"</span>, <span class="st">"detail_title"</span>, <span class="st">"search_brand"</span>, <span class="st">"detail_brand"</span>,</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"retailer"</span>, <span class="st">"reported_materials"</span>, <span class="st">"second_hand_condition"</span>,</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> column <span class="kw">in</span> text_columns:</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    cleaned[column] <span class="op">=</span> cleaned[column].astype(<span class="st">"string"</span>).<span class="bu">str</span>.strip()</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    cleaned[column] <span class="op">=</span> cleaned[column].replace(<span class="st">""</span>, pd.NA)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>number_columns <span class="op">=</span> [<span class="st">"listed_price"</span>, <span class="st">"original_price"</span>, <span class="st">"rating"</span>, <span class="st">"review_count"</span>]</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> column <span class="kw">in</span> number_columns:</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    cleaned[column] <span class="op">=</span> pd.to_numeric(cleaned[column], errors<span class="op">=</span><span class="st">"coerce"</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"category"</span>] <span class="op">=</span> cleaned[<span class="st">"category"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.lower()</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Listings with material labels:"</span>, <span class="bu">len</span>(cleaned))</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>cleaned[[<span class="st">"product_id"</span>, <span class="st">"category"</span>, <span class="st">"search_brand"</span>, <span class="st">"detail_brand"</span>, <span class="st">"listed_price"</span>]].head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Listings with material labels: 563</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">product_id</th>
+<th data-quarto-table-cell-role="th">category</th>
+<th data-quarto-table-cell-role="th">search_brand</th>
+<th data-quarto-table-cell-role="th">detail_brand</th>
+<th data-quarto-table-cell-role="th">listed_price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>9765958971393190632</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>99.99</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>14654189122295422767</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>150.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>9426480764301343843</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>140.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>15307784663394392808</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>119.99</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>6003753927610183064</td>
+<td>blazers</td>
+<td>Abercrombie</td>
+<td>Abercrombie &amp; Fitch</td>
+<td>97.50</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="cell-10" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign a search tier to each listing</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>tier_map <span class="op">=</span> {</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"H&amp;M"</span>: <span class="st">"affordable"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Old Navy"</span>: <span class="st">"affordable"</span>,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Target"</span>: <span class="st">"affordable"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Kohl's"</span>: <span class="st">"affordable"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gap"</span>: <span class="st">"mid-range"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Zara"</span>: <span class="st">"mid-range"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Abercrombie"</span>: <span class="st">"mid-range"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Mango"</span>: <span class="st">"mid-range"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Reformation"</span>: <span class="st">"premium"</span>,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Theory"</span>: <span class="st">"premium"</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Vince"</span>: <span class="st">"premium"</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Aritzia"</span>: <span class="st">"premium"</span>,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Prada"</span>: <span class="st">"luxury"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Saint Laurent"</span>: <span class="st">"luxury"</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Gucci"</span>: <span class="st">"luxury"</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Max Mara"</span>: <span class="st">"luxury"</span>,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"search_tier"</span>] <span class="op">=</span> cleaned[<span class="st">"search_brand"</span>].<span class="bu">map</span>(tier_map)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"search_tier"</span>].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<pre><code>search_tier
+luxury        148
+affordable    147
+mid-range     139
+premium       129
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="cell-11" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize brand and material labels, calculate discounts, and flag pre-owned listings</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"brand"</span>] <span class="op">=</span> cleaned[<span class="st">"detail_brand"</span>].<span class="bu">str</span>.strip().<span class="bu">str</span>.lower()</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"material_labels"</span>] <span class="op">=</span> (</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    cleaned[<span class="st">"reported_materials"</span>].<span class="bu">str</span>.lower().<span class="bu">str</span>.strip()</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">str</span>.replace(<span class="vs">r"</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\|</span><span class="dv">\s</span><span class="op">*</span><span class="vs">"</span>, <span class="st">" | "</span>, regex<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"has_material"</span>] <span class="op">=</span> cleaned[<span class="st">"material_labels"</span>].notna()</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"markdown_displayed"</span>] <span class="op">=</span> (</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    cleaned[<span class="st">"original_price"</span>] <span class="op">&gt;</span> cleaned[<span class="st">"listed_price"</span>]</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>).fillna(<span class="va">False</span>)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate a discount only when the original price exceeds the listed price</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"discount_pct"</span>] <span class="op">=</span> pd.NA</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>on_sale <span class="op">=</span> cleaned[<span class="st">"markdown_displayed"</span>]</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>cleaned.loc[on_sale, <span class="st">"discount_pct"</span>] <span class="op">=</span> (</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>    (cleaned.loc[on_sale, <span class="st">"original_price"</span>] <span class="op">-</span> cleaned.loc[on_sale, <span class="st">"listed_price"</span>])</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">/</span> cleaned.loc[on_sale, <span class="st">"original_price"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>cleaned[<span class="st">"pre_owned_flag"</span>] <span class="op">=</span> (</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    cleaned[<span class="st">"second_hand_condition"</span>].<span class="bu">str</span>.lower().eq(<span class="st">"pre-owned"</span>).fillna(<span class="va">False</span>)</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="checking-the-cleaned-data" class="level2">
+<h2 class="anchored" data-anchor-id="checking-the-cleaned-data">Checking the cleaned data</h2>
+<p>All 563 listings in the material subset remained after cleaning. Listed price, search tier, and material labels were complete. Ratings were missing for 344 listings, so we left those values blank and kept the listings for analyses that use price and materials.</p>
+<div id="cell-13" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare the same listings before and after cleaning, and check for missing values</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> material_joined[[<span class="st">"product_id"</span>, <span class="st">"reported_materials"</span>, <span class="st">"extracted_price"</span>]]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>after <span class="op">=</span> cleaned[[<span class="st">"product_id"</span>, <span class="st">"material_labels"</span>, <span class="st">"listed_price"</span>]]</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Before cleaning"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>display(before.head())</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"After cleaning"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>display(after.head())</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Listings before cleaning:"</span>, <span class="bu">len</span>(material_joined))</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Listings after cleaning:"</span>, <span class="bu">len</span>(cleaned))</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Missing values after cleaning"</span>)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>display(cleaned[[<span class="st">"listed_price"</span>, <span class="st">"rating"</span>, <span class="st">"search_tier"</span>, <span class="st">"material_labels"</span>]].isna().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Before cleaning</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">product_id</th>
+<th data-quarto-table-cell-role="th">reported_materials</th>
+<th data-quarto-table-cell-role="th">extracted_price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>9765958971393190632</td>
+<td>Polyester</td>
+<td>99.99</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>14654189122295422767</td>
+<td>Polyester | Rayon | Wool Blend | Wool</td>
+<td>150.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>9426480764301343843</td>
+<td>Polyester</td>
+<td>140.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>15307784663394392808</td>
+<td>Polyester</td>
+<td>119.99</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>6003753927610183064</td>
+<td>Polyester</td>
+<td>97.50</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>After cleaning</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">product_id</th>
+<th data-quarto-table-cell-role="th">material_labels</th>
+<th data-quarto-table-cell-role="th">listed_price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>9765958971393190632</td>
+<td>polyester</td>
+<td>99.99</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>14654189122295422767</td>
+<td>polyester | rayon | wool blend | wool</td>
+<td>150.00</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>9426480764301343843</td>
+<td>polyester</td>
+<td>140.00</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>15307784663394392808</td>
+<td>polyester</td>
+<td>119.99</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>6003753927610183064</td>
+<td>polyester</td>
+<td>97.50</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Listings before cleaning: 563
+Listings after cleaning: 563
+Missing values after cleaning</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>listed_price         0
+rating             344
+search_tier          0
+material_labels      0
+dtype: int64</code></pre>
+</div>
+</div>
+<p>We kept all 3,198 listings when joining the search results with the saved product details. We matched 631 listings to a saved detail file. Of those, 68 had no reported material label, leaving 563 listings for the material analysis. Within that group, 344 listings were missing a rating. We kept those listings for price and material comparisons and left the ratings blank.</p>
+<div id="cell-15" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the cleaned expanded materials dataset</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>cleaned.to_csv(</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    data_dir <span class="op">/</span> <span class="st">"processed-data"</span> <span class="op">/</span> <span class="st">"products_expanded_materials_cleaned.csv"</span>,</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>The cleaned material dataset contains one row per product ID. We kept prices in dollars and standardized the material labels so they could be compared across listings. Search tier comes from the brand used in the original search, while the product detail brand is stored separately. We kept high prices because they may reflect real differences across tiers.</p>
+
+
+</section>
 </section>
 
 </main> <!-- /main -->

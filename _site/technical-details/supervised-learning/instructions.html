@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>instructions – DSAN-5000: Project</title>
+<title>instructions – The Label Tax</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7173a0363e64e7784b49601f0a9b9d4e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-3ec1d2f0197316c98082f31a7284ca29.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -72,7 +72,37 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -83,7 +113,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">DSAN-5000: Project</span>
+    <span class="navbar-title">The Label Tax</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -155,17 +185,16 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#instructions" id="toc-instructions" class="nav-link active" data-scroll-target="#instructions">Instructions</a>
-  <ul class="collapse">
-  <li><a href="#suggested-page-structure" id="toc-suggested-page-structure" class="nav-link" data-scroll-target="#suggested-page-structure">Suggested page structure</a></li>
-  <li><a href="#what-to-address" id="toc-what-to-address" class="nav-link" data-scroll-target="#what-to-address">What to address</a></li>
-  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link" data-scroll-target="#data-preprocessing">Data Preprocessing</a></li>
+  <li><a href="#data-preprocessing" id="toc-data-preprocessing" class="nav-link active" data-scroll-target="#data-preprocessing">Data Preprocessing</a></li>
   <li><a href="#model-selection" id="toc-model-selection" class="nav-link" data-scroll-target="#model-selection">Model Selection</a></li>
   <li><a href="#training-and-testing-strategy" id="toc-training-and-testing-strategy" class="nav-link" data-scroll-target="#training-and-testing-strategy">Training and Testing Strategy</a></li>
-  <li><a href="#model-evaluation-metrics" id="toc-model-evaluation-metrics" class="nav-link" data-scroll-target="#model-evaluation-metrics">Model Evaluation Metrics</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#model-evaluation" id="toc-model-evaluation" class="nav-link" data-scroll-target="#model-evaluation">Model Evaluation</a>
+  <ul class="collapse">
+  <li><a href="#multiclass-classification" id="toc-multiclass-classification" class="nav-link" data-scroll-target="#multiclass-classification">Multiclass Classification</a></li>
+  <li><a href="#binary-classification" id="toc-binary-classification" class="nav-link" data-scroll-target="#binary-classification">Binary Classification</a></li>
+  <li><a href="#regression" id="toc-regression" class="nav-link" data-scroll-target="#regression">Regression</a></li>
   </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul>
 </nav>
     </div>
@@ -175,34 +204,112 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="instructions" class="level1">
-<h1>Instructions</h1>
-<p><code>Note</code>: You should remove these instruction once you have read and understood them. They should not be included in your final submission.</p>
-<p><code>Remember:</code> Exactly what do you put on this page will be specific you your project and data. Some things might “make more sense” on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.</p>
-<section id="suggested-page-structure" class="level2">
-<h2 class="anchored" data-anchor-id="suggested-page-structure">Suggested page structure</h2>
-<p>Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:</p>
-<p><code>Audience</code>:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.</p>
-<ul>
-<li><strong>Introduction and Motivation:</strong> Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.</li>
-<li><strong>Overview of Methods:</strong> Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.</li>
-<li><strong>Code:</strong> Include the code you used to implement your workflow.</li>
-<li><strong>Summary and Interpretation of Results:</strong> Summarize your findings, interpret the results, and discuss their technical implications.</li>
-</ul>
-</section>
-<section id="what-to-address" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-address">What to address</h2>
-<p>The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.</p>
-<p>Please do some form of “Feature selection” in your project and include a section on it. Discuss the process you went through to select the features that you used in your model, this should be done for both classification models and regression models. What did you include and why? What did you exclude? What was the reasoning behind your decisions? This section can be included here, or you can make a new page in the dropdown menu for it.</p>
-<p>Please break this page into a “regression” section, “binary classification” section, and a “Multi-class classification” section. For each case you should try multiple methods, including those discussed in class, and compare and contrast their preformance and results.</p>
-</section>
 <section id="data-preprocessing" class="level2">
 <h2 class="anchored" data-anchor-id="data-preprocessing">Data Preprocessing</h2>
-<ol type="1">
-<li><strong>Normalization or Standardization</strong>: Apply techniques to scale the data appropriately.</li>
-<li><strong>Feature Selection or Extraction</strong>: Identify and select the most relevant features for your analysis.</li>
-<li><strong>Encoding Categorical Variables</strong>: Convert categorical variables into a suitable format for modeling.</li>
-</ol>
+<section id="standardization" class="level4">
+<h4 class="anchored" data-anchor-id="standardization"><strong>Standardization</strong></h4>
+<p>All predictors were already on the same numerical scale making additional scaling unnecessary. The presence of extremely expensive, luxury, clothing items led to a right-skewed distribution of extracted_price. Therefore, log transformation was applied to extracted_price to reduce skeweness and compress extreme price differences. It was then converted back into dollars before evaluating model performance. This log transformation was only used for regression and no other models.</p>
+<p><img src="images/paste-6.png" class="img-fluid"></p>
+<p><img src="images/paste-7.png" class="img-fluid"></p>
+</section>
+<section id="feature-selection-or-extraction" class="level4">
+<h4 class="anchored" data-anchor-id="feature-selection-or-extraction"><strong>Feature Selection or Extraction</strong></h4>
+<p>All the models used in supervised learning use a combination of the following features</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 76%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Category</td>
+<td>Categories vary significantly in functionality, construction and price.</td>
+</tr>
+<tr class="even">
+<td>Reported Materials</td>
+<td>Relationship between material composition and price helps us determine if the quality exists or if it is merely just perceived.</td>
+</tr>
+<tr class="odd">
+<td>Brand</td>
+<td>Helps to analyze the value of a brand and whether its reputation and name potentially influence pricing.</td>
+</tr>
+<tr class="even">
+<td>Price</td>
+<td>Used to identify expensive or inexpensive and use as a classification response. Additionally, used as a response for regression.</td>
+</tr>
+</tbody>
+</table>
+<p>Search brand was used instead of detail_brand because the search_brand Target resulted in numerous brands that are all sold in Target. Because all of these brands are still sold in Target, we considered the search brand to be more accurate. Listed below are the features each of the model used</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>Category</th>
+<th>Materials</th>
+<th>Brand</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multiclass Classification</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Used to establish market tier</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Binary Classification (w/o Brand)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Used to calculate expensive or inexpensive class</td>
+</tr>
+<tr class="odd">
+<td>Binary Classification (w/brand)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Used to calculate expensive or inexpensive class</td>
+</tr>
+<tr class="even">
+<td>Regression (w/o brand)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Prediction of log price</td>
+</tr>
+<tr class="odd">
+<td>Regression (w/brand)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Prediction of log price</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="encoding-categorical-variables" class="level4">
+<h4 class="anchored" data-anchor-id="encoding-categorical-variables"><strong>Encoding Categorical Variables</strong></h4>
+<p><em>One-hot encoding</em></p>
+<p>The category variable was one-hot encoded because the feature contained one category per observation. Category needed numerical representation to execute modeling where category was used as a predictor and to distinguish between the categories.</p>
+<p>Search brand was also treated as a nominal categorical variable and one-hot encoded. The brand features were added to the existing feature set containing category and materials when the model required it. Brand encoding is only used in specific models so we can see how the brand impacts the decision or classification made by the model. Preserving the original features of category and materials allowed for a controlled comparison.</p>
+<p><em>Multi-hot encoding</em></p>
+<p>The extracted_materials variable was multi-hot encoded because the feature contains a list of materials that are separated using a “|” delimiter. Using the separator allowed each material to become an independent binary indicator. For example, an item containing cotton and polyester would have a 1 in both cotton and polyester columns but a 0 is the remaining materials. A limitation of material presence rather than material proportions is addressed in data cleaning.</p>
+</section>
 </section>
 <section id="model-selection" class="level2">
 <h2 class="anchored" data-anchor-id="model-selection">Model Selection</h2>
@@ -210,39 +317,921 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Model Rationale</strong>: Explain the reasons for selecting specific models or algorithms.</li>
 <li><strong>Overview of Algorithms</strong>: Provide a brief overview of the algorithms used</li>
 </ol>
+<p>Three distinct supervised learning tasks were implemented using three distinct algorithms and six final models.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Supervised Learning Task</th>
+<th>Algorithm</th>
+<th>Predictors</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Multiclass Classification</td>
+<td>KNN</td>
+<td>Category, Materials</td>
+<td>Simple and serves as a good baseline for comparison with more complex models</td>
+</tr>
+<tr class="even">
+<td>Multiclass Classification</td>
+<td>Multinomial Logistic Regression</td>
+<td>Category, Materials</td>
+<td>Classification with four classes being the market tier making binary logistic regression inappropriate</td>
+</tr>
+<tr class="odd">
+<td>Binary Classification</td>
+<td>Binary Logistic Regression</td>
+<td>Category, Materials</td>
+<td>Classification of two classes being expensive or inexpensive</td>
+</tr>
+<tr class="even">
+<td>Binary Classification</td>
+<td>Binary Logistic Regression</td>
+<td>Category, Materials, Brand</td>
+<td>Classification of two classes being expensive or inexpensive</td>
+</tr>
+<tr class="odd">
+<td>Regression</td>
+<td>Multiple Linear Regression</td>
+<td>Category, Materials</td>
+<td>Predicting a continuous response variable (price) with multiple predictors</td>
+</tr>
+<tr class="even">
+<td>Regression</td>
+<td>Multiple Linear Regeression</td>
+<td>Category, Materials, Brand</td>
+<td>Predicting a continuous response variable (price) with multiple predictors</td>
+</tr>
+</tbody>
+</table>
+<p><em>KNN</em>: Class membership output where an object is classified by a plurality vote of its neighbors. The object is assigned to the class most common among its <span class="math inline">\(k\)</span> nearest neighbors. Computes the distance to all points, sorts then finds <span class="math inline">\(k\)</span> nearest neighbors. Approximates the type based on majority of neighbors. [DSAN 5000 KNN Slides]</p>
+<p><em>Multinominal Logistic Regression</em>: Classification of more than two classes and prevents production of probabilities less than zero or bigger than one using the softmax function. Provides coefficient insights into how category and materials are associated with different market tiers.</p>
+<p><em>Binary Logistic Regression</em>: Classification of two classes and prevents production of probabilities less than zero or bigger than one using the sigmoid function. Provides coefficient insights into how category and materials are associated with price classification being expensive (above category median) or inexpensive (below category median).</p>
+<p><em>Multiple Linear Regression</em>: A linear decision boundary that separates data points of different classes. Predicts a continuous response by minimizing the residual sum of squares.</p>
 </section>
 <section id="training-and-testing-strategy" class="level2">
 <h2 class="anchored" data-anchor-id="training-and-testing-strategy">Training and Testing Strategy</h2>
-<ol type="1">
-<li><strong>Split Methods</strong>: Detail the splitting methods used (e.g., train-test split, cross-validation).</li>
-<li><strong>Dataset Proportions</strong>: Specify the proportions used for splitting the dataset.</li>
-</ol>
+<section id="split-methods" class="level4">
+<h4 class="anchored" data-anchor-id="split-methods">Split Methods</h4>
+<p>All six models used a training-validation-testing split of 70/15/15 implemented using scikit-learn’s train_test_split() function. This resulted in 394 observations in training, 84 observations for validation and 85 observations for testing. Each split was used for a distinct purpose of either training for model fitting, hyperparameter selection, or final evaluation. The training and validation sets were combined for final training to maximize the number of observations. Identical partitions were used when comparing models with and without brand identity to ensure consistency and a random state helps with reproducibility.</p>
+<p><strong>Multiclass Classification</strong></p>
+<p>The train-test split was stratified by market tier and a random state of 12. Stratification was used to preserve market tier proportions to prevent one category from dominating.</p>
+<p><strong>Binary Classification</strong></p>
+<p>The train-test split was stratified by category and a random state of 12. Stratification was used to preserve category proportions so that one category that might potentially be more expensive does not dominate.</p>
+<p><strong>Regression</strong></p>
+<p>No stratification because the response variable, price, is continuous and a random state of 12 was used.</p>
 </section>
-<section id="model-evaluation-metrics" class="level2">
-<h2 class="anchored" data-anchor-id="model-evaluation-metrics">Model Evaluation Metrics</h2>
-<ol type="1">
-<li><strong>Binary Classification Metrics</strong>: Discuss metrics such as accuracy, precision, recall, F1 score, and ROC-AUC.</li>
-<li><strong>Multiclass Classification Metrics</strong>: Include metrics such as confusion matrix and macro/micro F1 score.</li>
-<li><strong>Regression Metrics</strong>: Explain metrics such as RMSE, MAE, and R-squared, parity plots, etc.</li>
-</ol>
 </section>
-<section id="results" class="level2">
-<h2 class="anchored" data-anchor-id="results">Results</h2>
-<ol type="1">
-<li><strong>Model Performance Summary</strong>: Provide a summary of the model’s performance.</li>
-<li><strong>Visualizations</strong>: Include visualizations of results (e.g., ROC curves, feature importance plots).</li>
-</ol>
+<section id="model-evaluation" class="level2">
+<h2 class="anchored" data-anchor-id="model-evaluation">Model Evaluation</h2>
+<section id="multiclass-classification" class="level3">
+<h3 class="anchored" data-anchor-id="multiclass-classification">Multiclass Classification</h3>
+<section id="metrics" class="level4">
+<h4 class="anchored" data-anchor-id="metrics">Metrics</h4>
+<ul>
+<li><p>Confusion Matrix: Comparison of actual class labels against predicted class labels to identify correct classifications (true positives/true negatives) and errors (type I and type II errors). The diagonals represent correctly classified observations while the off-diagonals represent the incorrectly classified observations.</p></li>
+<li><p>Macro F1: Calculates the F1-score independently for each class then takes the unweighted average across all classes. Ensures that each of the four market tiers contributes equally to the evaluation rather than an imbalance.</p></li>
+<li><p>Micro F1: Calculates the F1 score by aggregating true positives, false positives, and false negatives across all classes before calculating precision and recall. It evaluates how successfully the model classifies clothing across the entire dataset and is equivalent to overall accuracy for this problem.</p></li>
+</ul>
 </section>
-<section id="discussion" class="level2">
-<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
-<ol type="1">
-<li><strong>Result Interpretation</strong>: Interpret the results obtained from the analysis.</li>
-<li><strong>Model Performance Comparison</strong>: Compare the performance of different models.</li>
-<li><strong>Insights Gained</strong>: Share insights learned from the analysis.</li>
-</ol>
+<section id="results" class="level4">
+<h4 class="anchored" data-anchor-id="results">Results</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">KNN</th>
+<th style="text-align: right;">Multinomial Logistic Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Selected Hyperparameter</td>
+<td style="text-align: right;">k = 1</td>
+<td style="text-align: right;">C = 10</td>
+</tr>
+<tr class="even">
+<td>Training Accuracy</td>
+<td style="text-align: right;">62.44%</td>
+<td style="text-align: right;">51.02%</td>
+</tr>
+<tr class="odd">
+<td>Validation Accuracy</td>
+<td style="text-align: right;">54.76%</td>
+<td style="text-align: right;">53.57%</td>
+</tr>
+<tr class="even">
+<td>Testing Accuracy</td>
+<td style="text-align: right;">41.18%</td>
+<td style="text-align: right;">49.41%</td>
+</tr>
+<tr class="odd">
+<td>Macro Precision</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0.50</td>
+</tr>
+<tr class="even">
+<td>Macro Recall</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.49</td>
+</tr>
+<tr class="odd">
+<td>Macro F1-Score</td>
+<td style="text-align: right;">0.4129</td>
+<td style="text-align: right;">0.4855</td>
+</tr>
+<tr class="even">
+<td>Micro F1-Score</td>
+<td style="text-align: right;">0.4118</td>
+<td style="text-align: right;">0.4941</td>
+</tr>
+<tr class="odd">
+<td>Testing Baseline Accuracy</td>
+<td style="text-align: right;">26.19%</td>
+<td style="text-align: right;">25.88%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="class-specific-performance" class="level4">
+<h4 class="anchored" data-anchor-id="class-specific-performance">Class-Specific Performance</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Market Tier</th>
+<th style="text-align: right;">KNN Precision</th>
+<th style="text-align: right;">KNN Recall</th>
+<th style="text-align: right;">KNN F1</th>
+<th style="text-align: right;">LR Precision</th>
+<th style="text-align: right;">LR Recall</th>
+<th style="text-align: right;">LR F1</th>
+<th style="text-align: right;">Support</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Affordable</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr class="even">
+<td>Mid-range</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td>Premium</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td>Luxury</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.54</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">22</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/paste-4.png" class="img-fluid"></p>
+<p><img src="images/paste-1.png" class="img-fluid"></p>
+</section>
+<section id="discussion" class="level4">
+<h4 class="anchored" data-anchor-id="discussion">Discussion</h4>
+<p>Logistic regression improves recall substantially for the mid-range tier from 0.29 with KNN to 0.52. It also improves precision in premium but has a slight decrease with recall. Both models achieve approximately the same F1 score for affordable showing little difference. Overall, logistic regression achieves equal or higher F1-scores across all four market tiers. Both models struggle to distinhish mid-range and premium garments seen by the low F1-scores indicating that these two categories share similar characteristics for both category and material features.</p>
+</section>
+</section>
+<section id="binary-classification" class="level3">
+<h3 class="anchored" data-anchor-id="binary-classification">Binary Classification</h3>
+<section id="metrics-1" class="level4">
+<h4 class="anchored" data-anchor-id="metrics-1">Metrics</h4>
+<ul>
+<li><p>Accuracy: Proportion of correctly classified instances out of total instances (TP+TN) / (TP + TN + FP + FN)</p></li>
+<li><p>Precision: Proportion of predicted positive cases that are actually positive TP / (TP + FP)</p></li>
+<li><p>Recall (Sensitivity): Proportion of actual positive cases correctly identified by the model TP / (TP + FN)</p></li>
+<li><p>F1: Harmonic mean of precision and recall, balancing both metrics 2[(Precision * Recall) / (Precision + Recall)]</p></li>
+<li><p>ROC-AUC: Graphical representation of classifier performance and helps to visualize trade-offs between sensitivity and specificity. A straight line indicates a classifier performing at random change.</p></li>
+</ul>
+<p>[DSAN5000 Classification Fundamentals Study Guide]</p>
+</section>
+<section id="results-1" class="level4">
+<h4 class="anchored" data-anchor-id="results-1">Results</h4>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Without Brand</th>
+<th style="text-align: right;">With Brand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Number of Predictors</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr class="even">
+<td>Selected Hyperparameter</td>
+<td style="text-align: right;">C = 0.50</td>
+<td style="text-align: right;">C = 0.50</td>
+</tr>
+<tr class="odd">
+<td>Training Accuracy</td>
+<td style="text-align: right;">73.10%</td>
+<td style="text-align: right;">91.12%</td>
+</tr>
+<tr class="even">
+<td>Validation Accuracy</td>
+<td style="text-align: right;">70.24%</td>
+<td style="text-align: right;">88.10%</td>
+</tr>
+<tr class="odd">
+<td>Testing Accuracy</td>
+<td style="text-align: right;">75.29%</td>
+<td style="text-align: right;">92.94%</td>
+</tr>
+<tr class="even">
+<td>Macro Precision</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr class="odd">
+<td>Macro Recall</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr class="even">
+<td>Macro F1-Score</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr class="odd">
+<td>Weighted F1-Score</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+</tbody>
+</table>
+<section id="class-specific-performance-1" class="level5">
+<h5 class="anchored" data-anchor-id="class-specific-performance-1">Class-Specific Performance</h5>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Class</th>
+<th style="text-align: right;">Precision Without Brand</th>
+<th style="text-align: right;">Recall Without Brand</th>
+<th style="text-align: right;">F1 Without Brand</th>
+<th style="text-align: right;">Precision With Brand</th>
+<th style="text-align: right;">Recall With Brand</th>
+<th style="text-align: right;">F1 With Brand</th>
+<th style="text-align: right;">Support</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Not Expensive (0)</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.73</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr class="even">
+<td>Expensive (1)</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">44</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comparison-with-adding-brand" class="level5">
+<h5 class="anchored" data-anchor-id="comparison-with-adding-brand">Comparison with Adding Brand</h5>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Without Brand</th>
+<th style="text-align: right;">With Brand</th>
+<th style="text-align: right;">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Validation Accuracy</td>
+<td style="text-align: right;">70.24%</td>
+<td style="text-align: right;">88.10%</td>
+<td style="text-align: right;">+17.86 pp</td>
+</tr>
+<tr class="even">
+<td>Testing Accuracy</td>
+<td style="text-align: right;">75.29%</td>
+<td style="text-align: right;">92.94%</td>
+<td style="text-align: right;">+17.65 pp</td>
+</tr>
+<tr class="odd">
+<td>Correct Test Predictions</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">79</td>
+<td style="text-align: right;">+15</td>
+</tr>
+<tr class="even">
+<td>Incorrect Test Predictions</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-15</td>
+</tr>
+<tr class="odd">
+<td>Testing Error Rate</td>
+<td style="text-align: right;">24.71%</td>
+<td style="text-align: right;">7.06%</td>
+<td style="text-align: right;">-17.65 pp</td>
+</tr>
+</tbody>
+</table>
+<p><img src="images/paste-2.png" class="img-fluid"></p>
+<p><img src="images/paste-3.png" class="img-fluid"></p>
+<p><img src="images/paste-5.png" class="img-fluid"></p>
+</section>
+<section id="without-brand-coefficients" class="level5">
+<h5 class="anchored" data-anchor-id="without-brand-coefficients">Without Brand Coefficients</h5>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: right;">Coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cashmere</td>
+<td style="text-align: right;">1.850582</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Silk</td>
+<td style="text-align: right;">1.556037</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leather</td>
+<td style="text-align: right;">1.046797</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wool</td>
+<td style="text-align: right;">0.984044</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Satin</td>
+<td style="text-align: right;">0.924565</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">category_jeans</td>
+<td style="text-align: right;">0.499383</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sweater</td>
+<td style="text-align: right;">0.423912</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nylon</td>
+<td style="text-align: right;">0.404718</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Modal</td>
+<td style="text-align: right;">0.360005</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Velvet</td>
+<td style="text-align: right;">0.316222</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">category_blazers</td>
+<td style="text-align: right;">0.236841</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Viscose</td>
+<td style="text-align: right;">0.230147</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Corduroy</td>
+<td style="text-align: right;">0.169042</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jersey</td>
+<td style="text-align: right;">0.106341</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lace</td>
+<td style="text-align: right;">0.085060</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">category_dress</td>
+<td style="text-align: right;">0.057287</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acrylic</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Suede</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Organic</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fiber</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Blend</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cotton/Elastane</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Genuine</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flannel</td>
+<td style="text-align: right;">-0.022697</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cotton</td>
+<td style="text-align: right;">-0.041154</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sequin</td>
+<td style="text-align: right;">-0.078451</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mesh</td>
+<td style="text-align: right;">-0.096430</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">category_shirt</td>
+<td style="text-align: right;">-0.120779</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tulle</td>
+<td style="text-align: right;">-0.126699</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Crochet</td>
+<td style="text-align: right;">-0.185546</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fleece</td>
+<td style="text-align: right;">-0.207455</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chiffon</td>
+<td style="text-align: right;">-0.396895</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Linen</td>
+<td style="text-align: right;">-0.398554</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rayon</td>
+<td style="text-align: right;">-0.405717</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Denim</td>
+<td style="text-align: right;">-0.406304</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spandex</td>
+<td style="text-align: right;">-0.566344</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">category_sweaters</td>
+<td style="text-align: right;">-0.644400</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Polyester</td>
+<td style="text-align: right;">-1.352359</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="with-brand-coefficients" class="level5">
+<h5 class="anchored" data-anchor-id="with-brand-coefficients">With Brand Coefficients</h5>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: right;">Coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">search_brand_Gucci</td>
+<td style="text-align: right;">1.852594</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Max Mara</td>
+<td style="text-align: right;">1.838013</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">search_brand_Prada</td>
+<td style="text-align: right;">1.757299</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Saint Laurent</td>
+<td style="text-align: right;">1.530458</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cashmere</td>
+<td style="text-align: right;">1.285681</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Reformation</td>
+<td style="text-align: right;">1.201883</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Satin</td>
+<td style="text-align: right;">0.939724</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Theory</td>
+<td style="text-align: right;">0.920968</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">search_brand_Vince</td>
+<td style="text-align: right;">0.867944</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Silk</td>
+<td style="text-align: right;">0.825730</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sweater</td>
+<td style="text-align: right;">0.586153</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leather</td>
+<td style="text-align: right;">0.498833</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wool</td>
+<td style="text-align: right;">0.489628</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Velvet</td>
+<td style="text-align: right;">0.304662</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">category_jeans</td>
+<td style="text-align: right;">0.294596</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">category_shirt</td>
+<td style="text-align: right;">0.150737</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Viscose</td>
+<td style="text-align: right;">0.145440</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Modal</td>
+<td style="text-align: right;">0.135074</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">category_blazers</td>
+<td style="text-align: right;">0.098289</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Corduroy</td>
+<td style="text-align: right;">0.075211</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nylon</td>
+<td style="text-align: right;">0.020389</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lace</td>
+<td style="text-align: right;">0.015751</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">category_dress</td>
+<td style="text-align: right;">0.015723</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Flannel</td>
+<td style="text-align: right;">0.003438</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Suede</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Genuine</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Acrylic</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Blend</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fiber</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Organic</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cotton/Elastane</td>
+<td style="text-align: right;">0.000000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Aritzia</td>
+<td style="text-align: right;">-0.001765</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sequin</td>
+<td style="text-align: right;">-0.023554</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mesh</td>
+<td style="text-align: right;">-0.035023</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Crochet</td>
+<td style="text-align: right;">-0.051804</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tulle</td>
+<td style="text-align: right;">-0.065380</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">search_brand_Mango</td>
+<td style="text-align: right;">-0.180691</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jersey</td>
+<td style="text-align: right;">-0.186745</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cotton</td>
+<td style="text-align: right;">-0.186905</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Denim</td>
+<td style="text-align: right;">-0.186960</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fleece</td>
+<td style="text-align: right;">-0.199791</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rayon</td>
+<td style="text-align: right;">-0.249541</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chiffon</td>
+<td style="text-align: right;">-0.254878</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spandex</td>
+<td style="text-align: right;">-0.296175</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Linen</td>
+<td style="text-align: right;">-0.330955</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">category_sweaters</td>
+<td style="text-align: right;">-0.512490</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Polyester</td>
+<td style="text-align: right;">-0.955796</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Abercrombie</td>
+<td style="text-align: right;">-0.985866</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">search_brand_Gap</td>
+<td style="text-align: right;">-1.062980</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Zara</td>
+<td style="text-align: right;">-1.187061</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">search_brand_H&amp;M</td>
+<td style="text-align: right;">-1.430084</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Kohl’s</td>
+<td style="text-align: right;">-1.529982</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">search_brand_Target</td>
+<td style="text-align: right;">-1.726301</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">search_brand_Old Navy</td>
+<td style="text-align: right;">-1.817574</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="coefficient-comparison-materials" class="level5">
+<h5 class="anchored" data-anchor-id="coefficient-comparison-materials">Coefficient Comparison (Materials)</h5>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Material</th>
+<th style="text-align: right;">Without Brand</th>
+<th style="text-align: right;">With Brand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cashmere</td>
+<td style="text-align: right;">1.850582</td>
+<td style="text-align: right;">1.285681</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Silk</td>
+<td style="text-align: right;">1.556037</td>
+<td style="text-align: right;">0.825730</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leather</td>
+<td style="text-align: right;">1.046797</td>
+<td style="text-align: right;">0.498833</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wool</td>
+<td style="text-align: right;">0.984044</td>
+<td style="text-align: right;">0.489628</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Satin</td>
+<td style="text-align: right;">0.924565</td>
+<td style="text-align: right;">0.939724</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Polyester</td>
+<td style="text-align: right;">-1.352359</td>
+<td style="text-align: right;">-0.955796</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Spandex</td>
+<td style="text-align: right;">-0.566344</td>
+<td style="text-align: right;">-0.296175</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Denim</td>
+<td style="text-align: right;">-0.406304</td>
+<td style="text-align: right;">-0.186960</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rayon</td>
+<td style="text-align: right;">-0.405717</td>
+<td style="text-align: right;">-0.249541</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="discussion-1" class="level4">
+<h4 class="anchored" data-anchor-id="discussion-1">Discussion</h4>
+<p>When including brand as a predictor, the number of predictors increased by 16. The hyperparameter remained at <span class="math inline">\(C=0.50\)</span> for both models. Including brand resulted in a higher score for every metric. Training accuracy increased by 18.02%, validation accuracy increased by 17.86% and testing accuracy increased by 17.65%. Macro precision, recall, F1-score and weighted F1-score all increased by 0.18. Excluding brand resulted in 64 correct predictions while including brand resulted in 79 correct predictions, a 15 prediction increase. Overall, including brand decreased the testing error rate by 17.65%. The ROC-AUC curve demonstrates that both models are an improvement than the random classifier (linear line) and that when including brand, the model has a stronger discriminatory ability. This is because the ROC curve is significantly closer to the upper-left corner.</p>
+<p>The coefficients show that when brand is included as a predictor, the material coefficients decrease in absolute magnitude. This suggests that the relationship between price and brand is stronger than with brand and price. When brand is included, aside from cashmere and satin, the luxury brand name is more associated with higher price than any material.</p>
+<p>These results demonstrate that including brand as a predictor increases the models ability to predict whether an item is classified as expensive or inexpensive. This indicates that brand name has an impact beyond what just material and category provide.</p>
+</section>
+</section>
+<section id="regression" class="level3">
+<h3 class="anchored" data-anchor-id="regression">Regression</h3>
+<section id="metrics-2" class="level4">
+<h4 class="anchored" data-anchor-id="metrics-2">Metrics</h4>
+<ul>
+<li><p>RMSE: Measures the magnitude of prediction errors. Larger errors are penalized more heavily. A lower RMSE indicates a better model.</p></li>
+<li><p>MAE: Measures the absolute difference between predicted and actual values. A lower MAE indicates a better model.</p></li>
+<li><p>R-squared: Measures how well the model accounts for variability in the response variable. An <span class="math inline">\(R^2\)</span> value of 1 would indicate perfect predictions while a value of 0 means the model performs equally well as predicting the mean response. The higher the <span class="math inline">\(R^2\)</span> value, the better the model.</p></li>
+</ul>
+</section>
+<section id="results-2" class="level4">
+<h4 class="anchored" data-anchor-id="results-2">Results</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 21%">
+<col style="width: 17%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Without Brand</th>
+<th style="text-align: right;">With Brand</th>
+<th style="text-align: right;">Absolute Change</th>
+<th style="text-align: right;">Relative Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R²</td>
+<td style="text-align: right;">0.1043</td>
+<td style="text-align: right;">0.6447</td>
+<td style="text-align: right;">+0.5404</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td>RMSE</td>
+<td style="text-align: right;">$1,181.23</td>
+<td style="text-align: right;">$744.01</td>
+<td style="text-align: right;">-$437.22</td>
+<td style="text-align: right;">-37.01%</td>
+</tr>
+<tr class="odd">
+<td>MAE</td>
+<td style="text-align: right;">$501.67</td>
+<td style="text-align: right;">$211.20</td>
+<td style="text-align: right;">-$290.47</td>
+<td style="text-align: right;">-57.90%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="discussion-2" class="level4">
+<h4 class="anchored" data-anchor-id="discussion-2">Discussion</h4>
+<p>Including brand as a predictor led to an <span class="math inline">\(R^2\)</span> increase of approximately 0.5404 and a decrease of $437.22 and $290.47 for both RMSE and MAE. An increased <span class="math inline">\(R^2\)</span> signals that the model is better at accounting for variability in the response variable when including brand as a predictor. This is supported by a decreased RMSE and MAE that show including brand as a predictor creates a better model.</p>
+<p>The model is able to predict price better when given brand as a predictor in combination with category and material.</p>
+</section>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Material and category alone are not enough information for a model to predict price, market tier or whether the item is expensive or inexpensive based on the price median per category. The results from supervised learning support that brand name provides substantial predictive information beyond category and materials. Therefore, brand is a major predictor of clothing price which supports our research question of whether we are paying for the clothes or the label. These findings suggest that we are paying for more than just the category and materials of clothing alone.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

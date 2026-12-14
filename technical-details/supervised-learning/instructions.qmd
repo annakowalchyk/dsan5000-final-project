@@ -1,44 +1,19 @@
-# Instructions
-
-`Note`: You should remove these instruction once you have read and understood them. They should not be included in your final submission.
-
-`Remember:` Exactly what do you put on this page will be specific you your project and data. Some things might "make more sense" on one page rather than another, depending on your workflow. Organize your project in a logical way that makes the most sense to you.
-
-## Suggested page structure
-
-Here’s one suggested structure for organizing your technical pages. You can adjust this as needed:
-
-`Audience`:Remember that these are written for a technical audience. Assume they have completed the DSAN program, but would appreciate refreshers of the important concepts.
-
-- **Introduction and Motivation:** Briefly outline your plan. What are you doing on this page, and why? Provide context and explain the goals of your analysis.
-- **Overview of Methods:** Give a concise explanation of the methods used. For example, if using K-Means clustering, describe what it is, how it works, the inputs and outputs, and key hyperparameters.
-- **Code:** Include the code you used to implement your workflow.
-- **Summary and Interpretation of Results:** Summarize your findings, interpret the results, and discuss their technical implications.
-
-## What to address
-
-The following is a list of some of the things you should address on this page. This list is not exhaustive, and you should use your judgment to decide what is most relevant to your project.
-
-Please do some form of "Feature selection" in your project and include a section on it. Discuss the process you went through to select the features that you used in your model, this should be done for both classification models and regression models. What did you include and why? What did you exclude? What was the reasoning behind your decisions? This section can be included here, or you can make a new page in the dropdown menu for it.
-
-Please break this page into a "regression" section, "binary classification" section, and a "Multi-class classification" section. For each case you should try multiple methods, including those discussed in class, and compare and contrast their preformance and results.
-
 ## Data Preprocessing
 
-1.  **Normalization or Standardization**: Apply techniques to scale the data appropriately.
-2.  **Feature Selection or Extraction**: Identify and select the most relevant features for your analysis.
-3.  **Encoding Categorical Variables**: Convert categorical variables into a suitable format for modeling.
+#### **Standardization**
 
-**Normalization or Standardization**
+All predictors were already on the same numerical scale making additional scaling unnecessary. The presence of extremely expensive, luxury, clothing items led to a right-skewed distribution of extracted_price. Therefore, log transformation was applied to extracted_price to reduce skeweness and compress extreme price differences. It was then converted back into dollars before evaluating model performance. This log transformation was only used for regression and no other models.
 
-All predictors were already on the same numerical scale making additional scaling unnecessary. The presence of extremely expensive, luxury, clothing items led to a right-skewed distribution of extracted_price. Therefore, log transformation was applied to extracted_price so that it would not impact the regression performance. It was then converted back into dollars before evaluating model performance. This log transformation was only used for regression and no other models.
+![](images/paste-6.png)
 
-**Feature Selection or Extraction**
+![](images/paste-7.png)
+
+#### **Feature Selection or Extraction**
 
 All the models used in supervised learning use a combination of the following features
 
 | Variable | Reasoning |
-|----|----|
+|-----------------|------------------------------------------------------|
 | Category | Categories vary significantly in functionality, construction and price. |
 | Reported Materials | Relationship between material composition and price helps us determine if the quality exists or if it is merely just perceived. |
 | Brand | Helps to analyze the value of a brand and whether its reputation and name potentially influence pricing. |
@@ -47,38 +22,311 @@ All the models used in supervised learning use a combination of the following fe
 Search brand was used instead of detail_brand because the search_brand Target resulted in numerous brands that are all sold in Target. Because all of these brands are still sold in Target, we considered the search brand to be more accurate. Listed below are the features each of the model used
 
 | Model | Category | Materials | Brand | Price |
-|----|----|----|----|----|
+|--------------|--------------|--------------|--------------|------------------|
 | Multiclass Classification | Yes | Yes | Used to establish market tier | No |
 | Binary Classification (w/o Brand) | Yes | Yes | No | Used to calculate expensive or inexpensive class |
 | Binary Classification (w/brand) | Yes | Yes | Yes | Used to calculate expensive or inexpensive class |
 | Regression (w/o brand) | Yes | Yes | No | Prediction of log price |
 | Regression (w/brand) | Yes | Yes | Yes | Prediction of log price |
 
-**Encoding Categorical Variables**
+#### **Encoding Categorical Variables**
+
+*One-hot encoding*
+
+The category variable was one-hot encoded because the feature contained one category per observation. Category needed numerical representation to execute modeling where category was used as a predictor and to distinguish between the categories.
+
+Search brand was also treated as a nominal categorical variable and one-hot encoded. The brand features were added to the existing feature set containing category and materials when the model required it. Brand encoding is only used in specific models so we can see how the brand impacts the decision or classification made by the model. Preserving the original features of category and materials allowed for a controlled comparison.
+
+*Multi-hot encoding*
+
+The extracted_materials variable was multi-hot encoded because the feature contains a list of materials that are separated using a "\|" delimiter. Using the separator allowed each material to become an independent binary indicator. For example, an item containing cotton and polyester would have a 1 in both cotton and polyester columns but a 0 is the remaining materials. A limitation of material presence rather than material proportions is addressed in data cleaning.
 
 ## Model Selection
 
 1.  **Model Rationale**: Explain the reasons for selecting specific models or algorithms.
 2.  **Overview of Algorithms**: Provide a brief overview of the algorithms used
 
+Three distinct supervised learning tasks were implemented using three distinct algorithms and six final models.
+
+| Supervised Learning Task | Algorithm | Predictors | Rationale |
+|--------------|--------------|--------------|------------------------------|
+| Multiclass Classification | KNN | Category, Materials | Simple and serves as a good baseline for comparison with more complex models |
+| Multiclass Classification | Multinomial Logistic Regression | Category, Materials | Classification with four classes being the market tier making binary logistic regression inappropriate |
+| Binary Classification | Binary Logistic Regression | Category, Materials | Classification of two classes being expensive or inexpensive |
+| Binary Classification | Binary Logistic Regression | Category, Materials, Brand | Classification of two classes being expensive or inexpensive |
+| Regression | Multiple Linear Regression | Category, Materials | Predicting a continuous response variable (price) with multiple predictors |
+| Regression | Multiple Linear Regeression | Category, Materials, Brand | Predicting a continuous response variable (price) with multiple predictors |
+
+*KNN*: Class membership output where an object is classified by a plurality vote of its neighbors. The object is assigned to the class most common among its $k$ nearest neighbors. Computes the distance to all points, sorts then finds $k$ nearest neighbors. Approximates the type based on majority of neighbors. \[DSAN 5000 KNN Slides\]
+
+*Multinominal Logistic Regression*: Classification of more than two classes and prevents production of probabilities less than zero or bigger than one using the softmax function. Provides coefficient insights into how category and materials are associated with different market tiers.
+
+*Binary Logistic Regression*: Classification of two classes and prevents production of probabilities less than zero or bigger than one using the sigmoid function. Provides coefficient insights into how category and materials are associated with price classification being expensive (above category median) or inexpensive (below category median).
+
+*Multiple Linear Regression*: A linear decision boundary that separates data points of different classes. Predicts a continuous response by minimizing the residual sum of squares.
+
 ## Training and Testing Strategy
 
-1.  **Split Methods**: Detail the splitting methods used (e.g., train-test split, cross-validation).
-2.  **Dataset Proportions**: Specify the proportions used for splitting the dataset.
+#### Split Methods
 
-## Model Evaluation Metrics
+All six models used a training-validation-testing split of 70/15/15 implemented using scikit-learn's train_test_split() function. This resulted in 394 observations in training, 84 observations for validation and 85 observations for testing. Each split was used for a distinct purpose of either training for model fitting, hyperparameter selection, or final evaluation. The training and validation sets were combined for final training to maximize the number of observations. Identical partitions were used when comparing models with and without brand identity to ensure consistency and a random state helps with reproducibility.
 
-1.  **Binary Classification Metrics**: Discuss metrics such as accuracy, precision, recall, F1 score, and ROC-AUC.
-2.  **Multiclass Classification Metrics**: Include metrics such as confusion matrix and macro/micro F1 score.
-3.  **Regression Metrics**: Explain metrics such as RMSE, MAE, and R-squared, parity plots, etc.
+**Multiclass Classification**
 
-## Results
+The train-test split was stratified by market tier and a random state of 12. Stratification was used to preserve market tier proportions to prevent one category from dominating.
 
-1.  **Model Performance Summary**: Provide a summary of the model's performance.
-2.  **Visualizations**: Include visualizations of results (e.g., ROC curves, feature importance plots).
+**Binary Classification**
 
-## Discussion
+The train-test split was stratified by category and a random state of 12. Stratification was used to preserve category proportions so that one category that might potentially be more expensive does not dominate.
 
-1.  **Result Interpretation**: Interpret the results obtained from the analysis.
-2.  **Model Performance Comparison**: Compare the performance of different models.
-3.  **Insights Gained**: Share insights learned from the analysis.
+**Regression**
+
+No stratification because the response variable, price, is continuous and a random state of 12 was used.
+
+## Model Evaluation
+
+### Multiclass Classification
+
+#### Metrics
+
+- Confusion Matrix: Comparison of actual class labels against predicted class labels to identify correct classifications (true positives/true negatives) and errors (type I and type II errors). The diagonals represent correctly classified observations while the off-diagonals represent the incorrectly classified observations.
+
+- Macro F1: Calculates the F1-score independently for each class then takes the unweighted average across all classes. Ensures that each of the four market tiers contributes equally to the evaluation rather than an imbalance.
+
+- Micro F1: Calculates the F1 score by aggregating true positives, false positives, and false negatives across all classes before calculating precision and recall. It evaluates how successfully the model classifies clothing across the entire dataset and is equivalent to overall accuracy for this problem.
+
+#### Results
+
+| Metric                    |    KNN | Multinomial Logistic Regression |
+|---------------------------|-------:|--------------------------------:|
+| Selected Hyperparameter   |  k = 1 |                          C = 10 |
+| Training Accuracy         | 62.44% |                          51.02% |
+| Validation Accuracy       | 54.76% |                          53.57% |
+| Testing Accuracy          | 41.18% |                          49.41% |
+| Macro Precision           |   0.42 |                            0.50 |
+| Macro Recall              |   0.41 |                            0.49 |
+| Macro F1-Score            | 0.4129 |                          0.4855 |
+| Micro F1-Score            | 0.4118 |                          0.4941 |
+| Testing Baseline Accuracy | 26.19% |                          25.88% |
+
+#### Class-Specific Performance
+
+| Market Tier | KNN Precision | KNN Recall | KNN F1 | LR Precision | LR Recall | LR F1 | Support |
+|---------|--------:|--------:|--------:|--------:|--------:|--------:|--------:|
+| Affordable | 0.55 | 0.50 | 0.52 | 0.50 | 0.55 | 0.52 | 22 |
+| Mid-range | 0.30 | 0.29 | 0.29 | 0.42 | 0.52 | 0.47 | 21 |
+| Premium | 0.28 | 0.35 | 0.31 | 0.55 | 0.30 | 0.39 | 20 |
+| Luxury | 0.55 | 0.50 | 0.52 | 0.54 | 0.59 | 0.57 | 22 |
+
+![](images/paste-4.png)
+
+![](images/paste-1.png)
+
+#### Discussion
+
+Logistic regression improves recall substantially for the mid-range tier from 0.29 with KNN to 0.52. It also improves precision in premium but has a slight decrease with recall. Both models achieve approximately the same F1 score for affordable showing little difference. Overall, logistic regression achieves equal or higher F1-scores across all four market tiers. Both models struggle to distinhish mid-range and premium garments seen by the low F1-scores indicating that these two categories share similar characteristics for both category and material features.
+
+### Binary Classification
+
+#### Metrics
+
+- Accuracy: Proportion of correctly classified instances out of total instances (TP+TN) / (TP + TN + FP + FN)
+
+- Precision: Proportion of predicted positive cases that are actually positive TP / (TP + FP)
+
+- Recall (Sensitivity): Proportion of actual positive cases correctly identified by the model TP / (TP + FN)
+
+- F1: Harmonic mean of precision and recall, balancing both metrics 2\[(Precision \* Recall) / (Precision + Recall)\]
+
+- ROC-AUC: Graphical representation of classifier performance and helps to visualize trade-offs between sensitivity and specificity. A straight line indicates a classifier performing at random change.
+
+\[DSAN5000 Classification Fundamentals Study Guide\]
+
+#### Results
+
+| Metric                  | Without Brand | With Brand |
+|-------------------------|--------------:|-----------:|
+| Number of Predictors    |            38 |         54 |
+| Selected Hyperparameter |      C = 0.50 |   C = 0.50 |
+| Training Accuracy       |        73.10% |     91.12% |
+| Validation Accuracy     |        70.24% |     88.10% |
+| Testing Accuracy        |        75.29% |     92.94% |
+| Macro Precision         |          0.75 |       0.93 |
+| Macro Recall            |          0.75 |       0.93 |
+| Macro F1-Score          |          0.75 |       0.93 |
+| Weighted F1-Score       |          0.75 |       0.93 |
+
+##### Class-Specific Performance
+
+| Class | Precision Without Brand | Recall Without Brand | F1 Without Brand | Precision With Brand | Recall With Brand | F1 With Brand | Support |
+|---------|--------:|--------:|--------:|--------:|--------:|--------:|--------:|
+| Not Expensive (0) | 0.75 | 0.73 | 0.74 | 0.93 | 0.93 | 0.93 | 41 |
+| Expensive (1) | 0.76 | 0.77 | 0.76 | 0.93 | 0.93 | 0.93 | 44 |
+
+##### Comparison with Adding Brand
+
+| Metric                     | Without Brand | With Brand |    Change |
+|----------------------------|--------------:|-----------:|----------:|
+| Validation Accuracy        |        70.24% |     88.10% | +17.86 pp |
+| Testing Accuracy           |        75.29% |     92.94% | +17.65 pp |
+| Correct Test Predictions   |            64 |         79 |       +15 |
+| Incorrect Test Predictions |            21 |          6 |       -15 |
+| Testing Error Rate         |        24.71% |      7.06% | -17.65 pp |
+
+![](images/paste-2.png)
+
+![](images/paste-3.png)
+
+![](images/paste-5.png)
+
+##### Without Brand Coefficients
+
+| Feature           | Coefficient |
+|:------------------|------------:|
+| Cashmere          |    1.850582 |
+| Silk              |    1.556037 |
+| Leather           |    1.046797 |
+| Wool              |    0.984044 |
+| Satin             |    0.924565 |
+| category_jeans    |    0.499383 |
+| Sweater           |    0.423912 |
+| Nylon             |    0.404718 |
+| Modal             |    0.360005 |
+| Velvet            |    0.316222 |
+| category_blazers  |    0.236841 |
+| Viscose           |    0.230147 |
+| Corduroy          |    0.169042 |
+| Jersey            |    0.106341 |
+| Lace              |    0.085060 |
+| category_dress    |    0.057287 |
+| Acrylic           |    0.000000 |
+| Suede             |    0.000000 |
+| Organic           |    0.000000 |
+| Fiber             |    0.000000 |
+| Blend             |    0.000000 |
+| Cotton/Elastane   |    0.000000 |
+| Genuine           |    0.000000 |
+| Flannel           |   -0.022697 |
+| Cotton            |   -0.041154 |
+| Sequin            |   -0.078451 |
+| Mesh              |   -0.096430 |
+| category_shirt    |   -0.120779 |
+| Tulle             |   -0.126699 |
+| Crochet           |   -0.185546 |
+| Fleece            |   -0.207455 |
+| Chiffon           |   -0.396895 |
+| Linen             |   -0.398554 |
+| Rayon             |   -0.405717 |
+| Denim             |   -0.406304 |
+| Spandex           |   -0.566344 |
+| category_sweaters |   -0.644400 |
+| Polyester         |   -1.352359 |
+
+##### With Brand Coefficients
+
+| Feature                    | Coefficient |
+|:---------------------------|------------:|
+| search_brand_Gucci         |    1.852594 |
+| search_brand_Max Mara      |    1.838013 |
+| search_brand_Prada         |    1.757299 |
+| search_brand_Saint Laurent |    1.530458 |
+| Cashmere                   |    1.285681 |
+| search_brand_Reformation   |    1.201883 |
+| Satin                      |    0.939724 |
+| search_brand_Theory        |    0.920968 |
+| search_brand_Vince         |    0.867944 |
+| Silk                       |    0.825730 |
+| Sweater                    |    0.586153 |
+| Leather                    |    0.498833 |
+| Wool                       |    0.489628 |
+| Velvet                     |    0.304662 |
+| category_jeans             |    0.294596 |
+| category_shirt             |    0.150737 |
+| Viscose                    |    0.145440 |
+| Modal                      |    0.135074 |
+| category_blazers           |    0.098289 |
+| Corduroy                   |    0.075211 |
+| Nylon                      |    0.020389 |
+| Lace                       |    0.015751 |
+| category_dress             |    0.015723 |
+| Flannel                    |    0.003438 |
+| Suede                      |    0.000000 |
+| Genuine                    |    0.000000 |
+| Acrylic                    |    0.000000 |
+| Blend                      |    0.000000 |
+| Fiber                      |    0.000000 |
+| Organic                    |    0.000000 |
+| Cotton/Elastane            |    0.000000 |
+| search_brand_Aritzia       |   -0.001765 |
+| Sequin                     |   -0.023554 |
+| Mesh                       |   -0.035023 |
+| Crochet                    |   -0.051804 |
+| Tulle                      |   -0.065380 |
+| search_brand_Mango         |   -0.180691 |
+| Jersey                     |   -0.186745 |
+| Cotton                     |   -0.186905 |
+| Denim                      |   -0.186960 |
+| Fleece                     |   -0.199791 |
+| Rayon                      |   -0.249541 |
+| Chiffon                    |   -0.254878 |
+| Spandex                    |   -0.296175 |
+| Linen                      |   -0.330955 |
+| category_sweaters          |   -0.512490 |
+| Polyester                  |   -0.955796 |
+| search_brand_Abercrombie   |   -0.985866 |
+| search_brand_Gap           |   -1.062980 |
+| search_brand_Zara          |   -1.187061 |
+| search_brand_H&M           |   -1.430084 |
+| search_brand_Kohl's        |   -1.529982 |
+| search_brand_Target        |   -1.726301 |
+| search_brand_Old Navy      |   -1.817574 |
+
+##### Coefficient Comparison (Materials)
+
+| Material  | Without Brand | With Brand |
+|:----------|--------------:|-----------:|
+| Cashmere  |      1.850582 |   1.285681 |
+| Silk      |      1.556037 |   0.825730 |
+| Leather   |      1.046797 |   0.498833 |
+| Wool      |      0.984044 |   0.489628 |
+| Satin     |      0.924565 |   0.939724 |
+| Polyester |     -1.352359 |  -0.955796 |
+| Spandex   |     -0.566344 |  -0.296175 |
+| Denim     |     -0.406304 |  -0.186960 |
+| Rayon     |     -0.405717 |  -0.249541 |
+
+#### Discussion
+
+When including brand as a predictor, the number of predictors increased by 16. The hyperparameter remained at $C=0.50$ for both models. Including brand resulted in a higher score for every metric. Training accuracy increased by 18.02%, validation accuracy increased by 17.86% and testing accuracy increased by 17.65%. Macro precision, recall, F1-score and weighted F1-score all increased by 0.18. Excluding brand resulted in 64 correct predictions while including brand resulted in 79 correct predictions, a 15 prediction increase. Overall, including brand decreased the testing error rate by 17.65%. The ROC-AUC curve demonstrates that both models are an improvement than the random classifier (linear line) and that when including brand, the model has a stronger discriminatory ability. This is because the ROC curve is significantly closer to the upper-left corner.
+
+The coefficients show that when brand is included as a predictor, the material coefficients decrease in absolute magnitude. This suggests that the relationship between price and brand is stronger than with brand and price. When brand is included, aside from cashmere and satin, the luxury brand name is more associated with higher price than any material.
+
+These results demonstrate that including brand as a predictor increases the models ability to predict whether an item is classified as expensive or inexpensive. This indicates that brand name has an impact beyond what just material and category provide.
+
+### Regression
+
+#### Metrics
+
+- RMSE: Measures the magnitude of prediction errors. Larger errors are penalized more heavily. A lower RMSE indicates a better model.
+
+- MAE: Measures the absolute difference between predicted and actual values. A lower MAE indicates a better model.
+
+- R-squared: Measures how well the model accounts for variability in the response variable. An $R^2$ value of 1 would indicate perfect predictions while a value of 0 means the model performs equally well as predicting the mean response. The higher the $R^2$ value, the better the model.
+
+#### Results
+
+| Metric | Without Brand | With Brand | Absolute Change | Relative Change |
+|--------|--------------:|-----------:|----------------:|----------------:|
+| R²     |        0.1043 |     0.6447 |         +0.5404 |               — |
+| RMSE   |    \$1,181.23 |   \$744.01 |       -\$437.22 |         -37.01% |
+| MAE    |      \$501.67 |   \$211.20 |       -\$290.47 |         -57.90% |
+
+#### Discussion
+
+Including brand as a predictor led to an $R^2$ increase of approximately 0.5404 and a decrease of \$437.22 and \$290.47 for both RMSE and MAE. An increased $R^2$ signals that the model is better at accounting for variability in the response variable when including brand as a predictor. This is supported by a decreased RMSE and MAE that show including brand as a predictor creates a better model.
+
+The model is able to predict price better when given brand as a predictor in combination with category and material.
+
+## Conclusion
+
+Material and category alone are not enough information for a model to predict price, market tier or whether the item is expensive or inexpensive based on the price median per category. The results from supervised learning support that brand name provides substantial predictive information beyond category and materials. Therefore, brand is a major predictor of clothing price which supports our research question of whether we are paying for the clothes or the label. These findings suggest that we are paying for more than just the category and materials of clothing alone.
