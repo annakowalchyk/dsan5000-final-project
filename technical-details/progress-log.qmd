@@ -26,15 +26,33 @@ If you are working as a team, at the end, you can duplicate the project and add 
 * [x] Met as a team to discuss project ideas and direction
 * [x] Finalized project ideas
 
+**12-02-2026** 
+
+* [x] Found sources for literature review
+
 **12-04-2026** 
 
 * [x] Began API usage and data collection
+* [x] Setup code for further collecting
 
-**12-04-2026 - 12-14-2026** 
+**12-05-2026** 
 
-* [x] Finalized dataset
-* [x] Worked on supervised learning and EDA
-* [x] Helped to finalize report
+* [x] Started preparing for EDA 
+* [x] Started data collection writing
+
+**12-07-2026** 
+
+* [x] Finished data collection writing
+
+**12-10-2026** 
+
+* [x] Finished majority of EDA
+* [x] Started supervised learning
+
+**12-14-2026** 
+
+* [x] Finished supervised learning and writing
+* [x] Finished EDA writing
 
 
 
