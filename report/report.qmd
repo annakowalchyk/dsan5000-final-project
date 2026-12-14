@@ -118,8 +118,3 @@ In a follow-up study, we would compare garments with similar cuts and more detai
 ## Conclusion
 
 Going back to the two dresses, the material and the name each give someone a reason to look at the listing more closely. In our sample, knowing the search brand made a substantial difference in how closely we could estimate prices. The jeans comparison also showed how wide the price range can be when garments share a familiar material label. For shoppers deciding whether to pay more, and for retailers deciding what to compare, a good starting point is to look at similar garments and weigh the materials, brand, and price together.
-
-## References
-
-::: {#refs}
-:::

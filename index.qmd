@@ -60,4 +60,16 @@ Wang, P., Kuah, A. T. H., Lu, Q., Wong, C., Thirumaran, K., Adegbite, E., & Kend
 Wang, X., Sung, B., & Phau, I. (2024). How rarity and exclusivity influence types of perceived value for luxury. *Journal of Brand Management, 31*, 576–592. [https://doi.org/10.1057/s41262-024-00359-8](https://doi.org/10.1057/s41262-024-00359-8)
 
 Xi, X., Yang, J., Jiao, K., Wang, S., & Lu, T. (2022). “We buy what we wanna be”: Understanding the effect of brand identity driven by consumer perceived value in the luxury sector. *Frontiers in Psychology, 13*, Article 1002275. [https://doi.org/10.3389/fpsyg.2022.1002275](https://doi.org/10.3389/fpsyg.2022.1002275)
+
+Georgetown University. *Basic classification and feature selection* [DSAN 5000 Lab 12].
+
+Georgetown University. *Cleaning tabular data in R and Python (Part 1: Python)* [DSAN 5000 Lab 4].
+
+Georgetown University. *Clustering text with one-hot and GloVe embeddings* [DSAN 5000 Lab 9].
+
+Georgetown University. *Dimensionality reduction* [DSAN 5000 Lab 10].
+
+Georgetown University. *Regression fundamentals and gradient descent* [DSAN 5000 Lab 11].
+
+Georgetown University. (n.d.). *Exploratory Data Analysis* [DSAN 5000 Lab 6].
 :::
